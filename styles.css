@@ -1037,23 +1037,95 @@ code {
   }
 }
 
-@media (max-width: 860px) {
-  .band--hero,
+/* Keep navbar single-row and hero split side-by-side on compact laptop / split-screen widths (681px–960px) */
+@media (max-width: 960px) {
+  .site-nav-inner {
+    padding: 0.45em 1em;
+    gap: 0.5em;
+    flex-wrap: nowrap;
+  }
+
+  .site-brand {
+    font-size: 0.86em;
+    white-space: nowrap;
+  }
+
+  .site-brand img {
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  .site-nav-links {
+    gap: 0.2em;
+    flex-wrap: nowrap;
+  }
+
+  .nav-link,
+  .nav-cta {
+    font-size: 0.73em;
+    padding: 0.3em 0.58em;
+    white-space: nowrap;
+  }
+
+  .band--hero {
+    padding: 2em 1.15em 2.25em;
+  }
+
+  .hero-card {
+    grid-template-columns: 60% 40%;
+  }
+
+  .hero-copy {
+    padding: 1.55em 1.75em;
+  }
+
+  .hero-copy .heading-1 {
+    font-size: clamp(1.2rem, 2.75vw, 1.75rem);
+    line-height: 1.16;
+    margin-bottom: 0.45em;
+  }
+
+  .hero-copy .body-text {
+    font-size: 0.78em;
+    line-height: 1.5;
+    margin-bottom: 0.75em;
+  }
+
+  .hero-copy .button-group {
+    margin-top: 0.7em;
+    gap: 0.45em;
+  }
+
+  .hero-copy .btn {
+    min-height: 2.15em;
+    padding: 0.32em 0.85em;
+    font-size: 0.78em;
+  }
+
+  .hero-media {
+    padding: 0.9em;
+  }
+
+  .hero-media-img {
+    width: 94%;
+    max-width: 265px;
+  }
+}
+
+@media (max-width: 820px) {
   .band--hero-compact,
   .band--navy {
-    padding: 3em 1.25em;
+    padding: 2.75em 1.25em;
   }
 
   .band-inner {
-    padding: 3em 1.5em;
+    padding: 2.75em 1.5em;
   }
 
-  .card-pad,
-  .hero-copy {
+  .card-pad {
     padding: 2em 1.5em;
   }
 
-  .hero-card,
   .two-col,
   .three-col,
   .testimonials-grid,
@@ -1061,18 +1133,44 @@ code {
     grid-template-columns: 1fr;
   }
 
+  .heading-1 {
+    font-size: 1.9em;
+  }
+}
+
+@media (max-width: 680px) {
+  .site-nav-inner {
+    flex-wrap: wrap;
+    padding: 0.6em 1em;
+  }
+
+  .site-nav-links {
+    flex-wrap: wrap;
+  }
+
+  .band--hero {
+    padding: 2.25em 1.15em;
+  }
+
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding: 1.85em 1.4em;
+  }
+
+  .hero-copy .heading-1 {
+    font-size: 1.8em;
+  }
+
   .hero-media {
-    min-height: 18em;
-    padding: 1.5em;
+    min-height: 16em;
+    padding: 1.35em;
   }
 
   .hero-media-img {
-    max-width: 340px;
-  }
-
-  .heading-1,
-  .hero-copy .heading-1 {
-    font-size: 1.9em;
+    max-width: 300px;
   }
 }
 
