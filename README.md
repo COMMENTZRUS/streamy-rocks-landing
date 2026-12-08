@@ -12,12 +12,12 @@ Self-hosted multi-page static build of **Streamy.Rocks**, deployed directly on *
 ## Hosting & Custom Domain (GitHub Pages)
 
 - **Branch / Folder:** `master` / `/` (root)
-- **Custom Domain (`CNAME`):** `streamy.rocks`
+- **Custom Domain (`CNAME`):** `streamytv.xyz`
 - **Jekyll:** Disabled via `.nojekyll`
 
-### Required DNS Records (GoDaddy / DNS Provider)
+### Required DNS Records (Registrar / DNS Provider)
 
-Point the apex domain `streamy.rocks` to GitHub Pages IPv4 addresses and `www` to `commentzrus.github.io`:
+Point the apex domain `streamytv.xyz` to GitHub Pages IPv4 addresses and `www` to `commentzrus.github.io`:
 
 | Type  | Name | Value |
 | ----- | ---- | ----- |
@@ -27,7 +27,7 @@ Point the apex domain `streamy.rocks` to GitHub Pages IPv4 addresses and `www` t
 | A     | `@`  | `185.199.111.153` |
 | CNAME | `www` | `commentzrus.github.io` |
 
-Remove any old Gamma A records (`3.136.232.26`, `3.137.108.170`) and the old `sites.gamma.app` CNAME. Once DNS propagates, GitHub Pages automatically issues an HTTPS certificate for `streamy.rocks`.
+Once DNS propagates, GitHub Pages automatically issues an HTTPS certificate for `streamytv.xyz`.
 
 ## Local Preview
 

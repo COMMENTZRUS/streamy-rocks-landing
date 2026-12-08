@@ -158,8 +158,10 @@ npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
             <div id="panel-api" class="dev-panel" role="tabpanel">
               <h2 class="heading-2">Core Living-Room, Ad &amp; Payout Endpoints</h2>
               <p class="body-text">
-                Mutating internal endpoints require either a scoped Bearer JWT
-                (<code>Authorization: Bearer &lt;token&gt;</code>) or <code>x-streamy-key</code>.
+                Mutating internal Streamy OS endpoints require either a scoped Bearer JWT
+                (<code>Authorization: Bearer &lt;token&gt;</code>) or <code>x-streamy-key</code>. Outbound calls to
+                Panorama Market API (<code>/settlement/intents/*</code>, <code>/ecosystem/link-events</code>,
+                <code>/v1/splits/*</code>) authenticate with <code>x-panorama-service-token</code>.
               </p>
 
               <div class="api-table-wrap">
@@ -263,6 +265,24 @@ npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
                       <td><code>/settlements/run</code></td>
                       <td>Checks <code>trust-api</code> fraud holds, computes integer 80/20 split, dispatches Solana/EVM USDC</td>
                     </tr>
+                    <tr>
+                      <td>Panorama Splits</td>
+                      <td><span class="method-pill">POST</span></td>
+                      <td><code>/channels/:channelId/panorama-split-epoch</code></td>
+                      <td>Computes a Panorama <code>streamy_video</code> epoch (Primary + Collaborators + Clippers) via <code>/v1/splits</code></td>
+                    </tr>
+                    <tr>
+                      <td>Panorama Splits</td>
+                      <td><span class="method-pill">GET</span></td>
+                      <td><code>/channels/:channelId/panorama-split-proof/:epochIndex/:wallet</code></td>
+                      <td>Fetches Merkle claim proof for creator, collaborator, or clipper wallets on Panorama Splitter</td>
+                    </tr>
+                    <tr>
+                      <td>Comments</td>
+                      <td><span class="method-pill">EMBED</span></td>
+                      <td><code>https://www.commentprotocol.com/embed.js</code></td>
+                      <td>Per-video watch-page threads (<code>data-domain=&quot;streamytv.xyz&quot;</code>, <code>data-url=&quot;auto&quot;</code>, Solana Memo anchored)</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -281,14 +301,17 @@ npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
 
               <div class="two-col" style="margin-top: 1em">
                 <div class="glass-subcard">
-                  <h3 class="heading-4">Solana · SPL USDC (Anchor 0.30.1)</h3>
+                  <h3 class="heading-4">Solana · Audited Panorama &amp; SPL USDC (sBPF v3)</h3>
                   <p class="body-text">
                     Path: <code>contracts/payout-splitter-solana/</code><br />
-                    Uses a single PDA-owned standard SPL USDC vault (no Token-2022 transfer hooks),
-                    checked <code>u128</code> math (<code>1e18</code> RPS scale), and two-step Squads
-                    multisig admin transfer.
+                    Integrates with Panorama&#39;s audited Solana Mainnet-Beta sBPF v3 programs and includes
+                    Streamy&#39;s clean-room MIT SPL USDC splitter hardened with <code>PAN-M1 / SC-03</code>
+                    zero-share unallocated parking, checked <code>u128</code> math, and Squads multisig admin handoff.
                   </p>
                   <ul class="body-text" style="padding-left: 1.2em; margin-top: 0.5em">
+                    <li>Panorama Market (Mainnet): <code>ANaRsxFPsw6CSfsHw9iAb9qa85fCswDwy2gntK5qEpzA</code></li>
+                    <li>Panorama Splitter (Mainnet): <code>BraVN2Vj4poPhZubdhdfdh9WykVZKuwXz4pHFboAjkXZ</code></li>
+                    <li>Panorama Market / Splitter (Devnet): <code>6NSU4y7nZggS6xSj9k6ChFgyU2DyTBZpVCq74wjg2hKY</code> / <code>E9q52F6RRPGMb4yatWW1AzyNEiMuB9FhMpDcWvwrQuJf</code></li>
                     <li>Mainnet USDC: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code></li>
                     <li>Devnet USDC: <code>4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU</code></li>
                   </ul>
@@ -299,9 +322,9 @@ npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
                   <p class="body-text">
                     Path: <code>contracts/payout-splitter/</code><br />
                     <code>StreamyAdminSplitter</code>, <code>StreamyERC20Splitter</code>, and EIP-1167
-                    <code>StreamySplitterFactory</code>. Verified by 6/6 Cancun EVM audit tests (<code>1e30</code>
-                    scale, <code>SafeERC20</code>, <code>ReentrancyGuard</code>, EIP-712
-                    <code>setSharesMultiMeta</code>).
+                    <code>StreamySplitterFactory</code>. Verified by <strong>7/7</strong> Cancun EVM audit tests
+                    (<code>1e30</code> scale, <code>SafeERC20</code>, <code>ReentrancyGuard</code>, EIP-712
+                    <code>setSharesMultiMeta</code>, and <code>PAN-M1</code> <code>unallocatedBalance</code> protection).
                   </p>
                   <ul class="body-text" style="padding-left: 1.2em; margin-top: 0.5em">
                     <li>Ethereum USDC (<code>1</code>): <code>0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</code></li>

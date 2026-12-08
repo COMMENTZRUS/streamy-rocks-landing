@@ -173,10 +173,12 @@
               <div class="timeline-body">
                 <h3 class="heading-4">Native Solana &amp; EVM USDC MultiSplitter Settlement (<code>services/payouts</code>)</h3>
                 <p class="body-text">
-                  Because Panorama Market runs natively on Solana (SVM), Streamy settles directly in
-                  <strong>Solana SPL USDC</strong> with zero cross-chain bridge—or routes to
-                  <strong>Ethereum / Base ERC20 USDC</strong> for EVM creators. Co-creators and channel
-                  teams claim their exact proportional share in <code>O(1)</code> constant time.
+                  Panorama Market runs live on <strong>Solana Mainnet-Beta</strong> with audited sBPF v3 programs
+                  (<code>ANaRsxFPsw6CSfsHw9iAb9qa85fCswDwy2gntK5qEpzA</code> and Panorama Splitter
+                  <code>BraVN2Vj4poPhZubdhdfdh9WykVZKuwXz4pHFboAjkXZ</code>), including the dedicated
+                  <code>streamy_video</code> split engine for Primary Creators, Collaborators, and Clippers—plus
+                  <strong>Ethereum / Base ERC20 USDC</strong> MultiSplitters with <code>PAN-M1</code> unallocated
+                  protection. Service-to-service calls authenticate via <code>x-panorama-service-token</code>.
                 </p>
               </div>
             </li>
