@@ -65,16 +65,31 @@ body {
   pointer-events: none;
 }
 
-/* Sticky frosted-glass navigation bar */
+/* Scroll-revealed sticky frosted-glass navigation bar:
+   hidden at top of page so the hero matches the full-bleed original layout,
+   then glides in and stays pinned once the user starts scrolling. */
 .site-nav {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
   width: 100%;
-  background-color: rgba(17, 26, 35, 0.82);
+  background-color: rgba(17, 26, 35, 0.86);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid rgba(230, 230, 230, 0.16);
+  transform: translateY(-105%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.site-nav.site-nav--visible,
+.site-nav:focus-within {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .site-nav-inner {
