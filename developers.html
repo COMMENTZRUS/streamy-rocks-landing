@@ -79,24 +79,27 @@
 
             <!-- TAB 1: Architecture & Quickstart -->
             <div id="panel-quickstart" class="dev-panel dev-panel--active" role="tabpanel">
-              <h2 class="heading-2">Local Stack Quickstart</h2>
+              <h2 class="heading-2">Platform Architecture &amp; Public Integration</h2>
               <p class="body-text">
-                Streamy OS is a Node.js 20+ monorepo paired with a native Kotlin Android TV Leanback shell
-                and MIT Solidity / Anchor payout splitter contracts. Boot all services and run the full
-                57-test suite locally in under a minute:
+                Streamy pairs public living-room REST APIs and embeddable Comment Protocol threads with
+                open-source MIT dual-chain USDC payout splitters (Solana + Ethereum/Base) and Panorama
+                Edge ad verification. External integrators connect via public HTTP endpoints and open-source
+                SDKs — no private repository access required.
               </p>
 
               <div class="code-wrap">
                 <div class="code-header">
-                  <span>bash · streamy-os quickstart</span>
+                  <span>bash · public API quick check</span>
                   <button class="copy-btn" type="button" data-copy-target="code-quickstart">Copy</button>
                 </div>
-                <pre id="code-quickstart" class="code-block">npm install
-npm run dev:all           # Boots all 8 Streamy OS microservices (:5101–:5108)
-npm run dev:proof-stack   # Boots Panorama proof lane (:4010 / :4011)
-npm test                  # Runs all 57 workspace tests
-npm run test:shared       # Runs shared JWT auth &amp; security tests
-npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
+                <pre id="code-quickstart" class="code-block"># 1. Check live Streamy web health &amp; Panorama Edge integration
+curl -s https://streamy.rocks/api/health
+
+# 2. Fetch public 24/7 FAST schedule or creator earnings summary (read-only)
+curl -s https://streamy.rocks/api/fast/epg
+
+# 3. Embed per-video Comment Protocol threads on any watch page
+# &lt;script src="https://www.commentprotocol.com/embed.js" data-domain="streamytv.xyz" data-url="auto" async&gt;&lt;/script&gt;</pre>
               </div>
 
               <h3 class="heading-4" style="margin-top: 1.5em">Service Port Map</h3>
@@ -308,11 +311,10 @@ npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
 
               <div class="two-col" style="margin-top: 1em">
                 <div class="glass-subcard">
-                  <h3 class="heading-4">Solana · Standalone <code>streamy-sol-splitter</code> &amp; Panorama (sBPF v3)</h3>
+                  <h3 class="heading-4">Solana · Panorama Splitter (sBPF v3) &amp; FTDP SPL USDC</h3>
                   <p class="body-text">
-                    Repo: <code>COMMENTZRUS/streamy-sol-splitter</code> (submodule at <code>contracts/payout-splitter-solana/</code>)<br />
-                    Integrates with Panorama&#39;s audited Solana Mainnet-Beta sBPF v3 programs and ships
-                    Streamy&#39;s standalone clean-room MIT SPL USDC splitter hardened with <code>PAN-M1 / SC-03</code>
+                    Integrates with Panorama&#39;s audited Solana Mainnet-Beta sBPF v3 programs and open-source
+                    MIT SPL USDC splitter contracts hardened with <code>PAN-M1 / SC-03</code>
                     zero-share unallocated parking, checked <code>u128</code> math, and Squads multisig admin handoff.
                   </p>
                   <ul class="body-text" style="padding-left: 1.2em; margin-top: 0.5em">
@@ -325,13 +327,12 @@ npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
                 </div>
 
                 <div class="glass-subcard">
-                  <h3 class="heading-4">Ethereum &amp; Base · Standalone <code>@streamy/eth-splitter</code> (Solidity 0.8.27)</h3>
+                  <h3 class="heading-4">Ethereum &amp; Base · MIT EVM USDC Splitter (Solidity 0.8.27)</h3>
                   <p class="body-text">
-                    Repo: <code>COMMENTZRUS/streamy-eth-splitter</code> (submodule at <code>contracts/payout-splitter/</code>)<br />
-                    Importable MIT package exporting <code>StreamyAdminSplitter</code>, <code>StreamyERC20Splitter</code>,
-                    and EIP-1167 <code>StreamySplitterFactory</code>. Verified by <strong>7/7</strong> Cancun EVM audit tests
-                    (<code>1e30</code> scale, <code>SafeERC20</code>, <code>ReentrancyGuard</code>, EIP-712
-                    <code>setSharesMultiMeta</code>, and <code>PAN-M1</code> <code>unallocatedBalance</code> protection).
+                    MIT-licensed EVM constant-time USDC splitter architecture (<code>1e30</code> scale,
+                    <code>SafeERC20</code>, <code>ReentrancyGuard</code>, EIP-712
+                    <code>setSharesMultiMeta</code>, and <code>PAN-M1</code> <code>unallocatedBalance</code> protection)
+                    for Ethereum Mainnet and Base collaborator payouts.
                   </p>
                   <ul class="body-text" style="padding-left: 1.2em; margin-top: 0.5em">
                     <li>Ethereum USDC (<code>1</code>): <code>0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</code></li>
@@ -342,20 +343,14 @@ npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
 
               <div class="code-wrap">
                 <div class="code-header">
-                  <span>bash · verify &amp; deploy splitters</span>
+                  <span>bash · query creator split payout status (public read-only)</span>
                   <button class="copy-btn" type="button" data-copy-target="code-contracts">Copy</button>
                 </div>
-                <pre id="code-contracts" class="code-block"># Run Solidity 0.8.27 Cancun EVM audit regression tests (6/6 passing)
-cd contracts/payout-splitter &amp;&amp; npm install &amp;&amp; npm test
+                <pre id="code-contracts" class="code-block"># Check a channel's configured dual-chain USDC payout destination
+curl -s "https://streamy.rocks/api/revenue/splitter?channelId=&lt;channelId&gt;"
 
-# Deploy EVM factory + 80/20 protocol USDC splitter (set SPLITTER_OWNER_ADDRESS to your Gnosis Safe)
-npm run deploy:base-sepolia
-npm run deploy:base
-
-# Build &amp; deploy Solana SPL USDC splitter (transfer upgrade authority to Squads multisig)
-cd ../payout-splitter-solana
-anchor build &amp;&amp; anchor keys sync &amp;&amp; anchor build
-anchor deploy --provider.cluster mainnet</pre>
+# Fetch a Panorama split epoch Merkle claim proof for a collaborator wallet
+curl -s "https://streamy.rocks/api/revenue/panorama-splits?poolId=&lt;poolId&gt;&amp;epochIndex=1&amp;wallet=&lt;solanaWallet&gt;"</pre>
               </div>
             </div>
 
@@ -363,24 +358,23 @@ anchor deploy --provider.cluster mainnet</pre>
             <div id="panel-android" class="dev-panel" role="tabpanel">
               <h2 class="heading-2">Android TV Shell &amp; Hardware Security Model</h2>
               <p class="body-text">
-                <code>apps/streamy-tv-shell/android-tv</code> is a native Kotlin Leanback launcher powered
-                by Media3 ExoPlayer. By design, the streaming stick <strong>never stores wallet private
-                keys, RPC endpoints, or transaction signing code</strong>. Creators manage dual-chain USDC
-                splits and claims on <code>streamy.rocks/dashboard/revenue</code>, while the stick only
-                displays read-only summaries via <code>PayoutSummaryClient.kt</code>.
+                The Streamy TV native Kotlin Leanback launcher is powered by Media3 ExoPlayer. By design,
+                the streaming stick <strong>never stores wallet private keys, RPC endpoints, or transaction
+                signing code</strong>. Creators manage dual-chain USDC splits and claims on
+                <code>streamy.rocks/dashboard/revenue</code>, while the stick only displays read-only
+                summaries over authenticated device JWTs.
               </p>
 
               <div class="code-wrap">
                 <div class="code-header">
-                  <span>bash · build &amp; install Android TV debug APK</span>
+                  <span>bash · QR device pairing flow</span>
                   <button class="copy-btn" type="button" data-copy-target="code-android">Copy</button>
                 </div>
-                <pre id="code-android" class="code-block">cd apps/streamy-tv-shell/android-tv
-./gradlew :app:assembleDebug \
-  -PSTREAMY_DEBUG_GRAPH_URL="http://10.0.2.2:5101" \
-  -PSTREAMY_DEBUG_EDGE_URL="http://10.0.2.2:5103" \
-  -PSTREAMY_DEBUG_PAYOUTS_URL="http://10.0.2.2:5104"
-./gradlew :app:installDebug</pre>
+                <pre id="code-android" class="code-block"># 1. TV requests a 6-character pairing code + QR URI
+curl -s -X POST https://streamy.rocks/api/devices/pair/start
+
+# 2. User scans QR on phone at https://streamy.rocks/activate and confirms pairing
+# 3. TV polls until approved and receives a scoped 30-day tv-device JWT (zero wallet keys)</pre>
               </div>
 
               <div class="two-col">
