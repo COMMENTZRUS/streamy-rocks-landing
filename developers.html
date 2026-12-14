@@ -279,10 +279,16 @@ npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
                       <td>Fetches Merkle claim proof for creator, collaborator, or clipper wallets on Panorama Splitter</td>
                     </tr>
                     <tr>
+                      <td>Panorama RFV</td>
+                      <td><span class="method-pill">GET/POST</span></td>
+                      <td><code>/v1/rfv/requests</code> &amp; <code>/submissions</code></td>
+                      <td>UGC Request for Video brand brief board and creator video pitch submissions with USDC bounties</td>
+                    </tr>
+                    <tr>
                       <td>Comments</td>
                       <td><span class="method-pill">EMBED</span></td>
                       <td><code>https://www.commentprotocol.com/embed.js</code></td>
-                      <td>Per-video watch-page threads (<code>data-domain=&quot;streamytv.xyz&quot;</code>, <code>data-url=&quot;auto&quot;</code>, Solana Memo anchored)</td>
+                      <td>Per-video watch-page threads (<code>data-domain=&quot;streamytv.xyz&quot;</code>, <code>data-url=&quot;auto&quot;</code>, USDC Tip Jar, page-scoped prize pools &amp; Solana Memo anchored)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -302,11 +308,11 @@ npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
 
               <div class="two-col" style="margin-top: 1em">
                 <div class="glass-subcard">
-                  <h3 class="heading-4">Solana · Audited Panorama &amp; SPL USDC (sBPF v3)</h3>
+                  <h3 class="heading-4">Solana · Standalone <code>streamy-sol-splitter</code> &amp; Panorama (sBPF v3)</h3>
                   <p class="body-text">
-                    Path: <code>contracts/payout-splitter-solana/</code><br />
-                    Integrates with Panorama&#39;s audited Solana Mainnet-Beta sBPF v3 programs and includes
-                    Streamy&#39;s clean-room MIT SPL USDC splitter hardened with <code>PAN-M1 / SC-03</code>
+                    Repo: <code>COMMENTZRUS/streamy-sol-splitter</code> (submodule at <code>contracts/payout-splitter-solana/</code>)<br />
+                    Integrates with Panorama&#39;s audited Solana Mainnet-Beta sBPF v3 programs and ships
+                    Streamy&#39;s standalone clean-room MIT SPL USDC splitter hardened with <code>PAN-M1 / SC-03</code>
                     zero-share unallocated parking, checked <code>u128</code> math, and Squads multisig admin handoff.
                   </p>
                   <ul class="body-text" style="padding-left: 1.2em; margin-top: 0.5em">
@@ -319,11 +325,11 @@ npm run smoke:e2e         # End-to-end playback + proof + settlement smoke</pre>
                 </div>
 
                 <div class="glass-subcard">
-                  <h3 class="heading-4">Ethereum &amp; Base · ERC20 USDC (Solidity 0.8.27)</h3>
+                  <h3 class="heading-4">Ethereum &amp; Base · Standalone <code>@streamy/eth-splitter</code> (Solidity 0.8.27)</h3>
                   <p class="body-text">
-                    Path: <code>contracts/payout-splitter/</code><br />
-                    <code>StreamyAdminSplitter</code>, <code>StreamyERC20Splitter</code>, and EIP-1167
-                    <code>StreamySplitterFactory</code>. Verified by <strong>7/7</strong> Cancun EVM audit tests
+                    Repo: <code>COMMENTZRUS/streamy-eth-splitter</code> (submodule at <code>contracts/payout-splitter/</code>)<br />
+                    Importable MIT package exporting <code>StreamyAdminSplitter</code>, <code>StreamyERC20Splitter</code>,
+                    and EIP-1167 <code>StreamySplitterFactory</code>. Verified by <strong>7/7</strong> Cancun EVM audit tests
                     (<code>1e30</code> scale, <code>SafeERC20</code>, <code>ReentrancyGuard</code>, EIP-712
                     <code>setSharesMultiMeta</code>, and <code>PAN-M1</code> <code>unallocatedBalance</code> protection).
                   </p>
