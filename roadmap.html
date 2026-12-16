@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -25,14 +25,17 @@
       <div class="site-nav-inner">
         <a class="site-brand" href="./index.html">
           <img src="./favicon.svg" alt="" width="28" height="28" />
-          <span>Streamy.Rocks</span>
+          <span class="site-brand-meta">
+            <span>Streamy.Rocks</span>
+            <span class="site-brand-sub"><span class="w3-live-dot" aria-hidden="true"></span>Solana &amp; ETH USDC · Streamy OS</span>
+          </span>
         </a>
         <nav class="site-nav-links" aria-label="Primary navigation">
           <a class="nav-link" href="./index.html">Home</a>
           <a class="nav-link nav-link--active" href="./roadmap.html">Roadmap</a>
           <a class="nav-link" href="./panorama.html">Panorama Ads</a>
           <a class="nav-link" href="./developers.html">Developer Docs</a>
-          <a class="nav-cta" href="./index.html#preorder">Hardware Status</a>
+          <a class="nav-cta" href="./index.html#preorder">Hardware Status →</a>
         </nav>
       </div>
     </header>
@@ -68,7 +71,7 @@
                 <span class="status-badge status-badge--ink">Built &amp; Tested</span>
               </h3>
               <p class="body-text">
-                9 Node.js microservices passing 57/57 automated tests: Channel Graph, Media Indexer,
+                9 Node.js microservices passing 68/68 automated tests: Channel Graph, Media Indexer,
                 Panorama Edge, Proof Worker, Verifier API, Dual-Chain Payouts, Trust &amp; Fraud Holds,
                 UGC Ads, Telemetry, and Comments Protocol bridge. Includes QR device pairing with scoped
                 device JWTs, Cast-from-Phone, Continue Watching, Kid Mode PINs, CID search, and 24/7 FAST
@@ -242,13 +245,41 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <span>&copy; Streamy.Rocks &middot; Decentralized Living-Room Streaming</span>
-        <div class="footer-links">
-          <a href="./index.html">Home</a>
-          <a href="./roadmap.html">Roadmap</a>
-          <a href="./panorama.html">Panorama Ads</a>
-          <a href="./developers.html">Developer Docs</a>
+        <div>
+          <a class="site-brand" href="./index.html" style="margin-bottom: 0.65rem">
+            <img src="./favicon.svg" alt="" width="28" height="28" />
+            <span>Streamy.Rocks</span>
+          </a>
+          <p class="body-text" style="font-size: 0.84rem; color: var(--text-muted); max-width: 38ch">
+            Decentralized living-room streaming, 24/7 creator FAST channels, Panorama Proof-of-Impression
+            ads, and audited MIT dual-chain USDC payout splitters.
+          </p>
         </div>
+
+        <div>
+          <h3 class="footer-col-title">Platform</h3>
+          <div class="footer-links">
+            <a href="./index.html">Home</a>
+            <a href="./roadmap.html">Roadmap &amp; Hardware</a>
+            <a href="./panorama.html">Panorama Protocol Ads</a>
+            <a href="./developers.html">Developer Documentation</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Open Web3 Ecosystem</h3>
+          <div class="footer-links">
+            <a href="https://fairtradedata.org" target="_blank" rel="noopener noreferrer">Fair Trade Data Protocol</a>
+            <a href="https://www.commentprotocol.com" target="_blank" rel="noopener noreferrer">Comment Protocol</a>
+            <a href="https://ratemy.video" target="_blank" rel="noopener noreferrer">RateMy.video</a>
+            <a href="https://topnews.network" target="_blank" rel="noopener noreferrer">TopNews Network</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <span>&copy; Streamy.Rocks &middot; Open Living-Room Streaming</span>
+        <span>MIT Open-Source &middot; Solana SPL &amp; Ethereum/Base USDC</span>
       </div>
     </footer>
   </body>

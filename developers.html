@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -25,14 +25,17 @@
       <div class="site-nav-inner">
         <a class="site-brand" href="./index.html">
           <img src="./favicon.svg" alt="" width="28" height="28" />
-          <span>Streamy.Rocks</span>
+          <span class="site-brand-meta">
+            <span>Streamy.Rocks</span>
+            <span class="site-brand-sub"><span class="w3-live-dot" aria-hidden="true"></span>Solana &amp; ETH USDC · Streamy OS</span>
+          </span>
         </a>
         <nav class="site-nav-links" aria-label="Primary navigation">
           <a class="nav-link" href="./index.html">Home</a>
           <a class="nav-link" href="./roadmap.html">Roadmap</a>
           <a class="nav-link" href="./panorama.html">Panorama Ads</a>
           <a class="nav-link nav-link--active" href="./developers.html">Developer Docs</a>
-          <a class="nav-cta" href="./index.html#preorder">Hardware Status</a>
+          <a class="nav-cta" href="./index.html#preorder">Hardware Status →</a>
         </nav>
       </div>
     </header>
@@ -404,13 +407,41 @@ curl -s -X POST https://streamy.rocks/api/devices/pair/start
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <span>&copy; Streamy.Rocks &middot; Decentralized Living-Room Streaming</span>
-        <div class="footer-links">
-          <a href="./index.html">Home</a>
-          <a href="./roadmap.html">Roadmap</a>
-          <a href="./panorama.html">Panorama Ads</a>
-          <a href="./developers.html">Developer Docs</a>
+        <div>
+          <a class="site-brand" href="./index.html" style="margin-bottom: 0.65rem">
+            <img src="./favicon.svg" alt="" width="28" height="28" />
+            <span>Streamy.Rocks</span>
+          </a>
+          <p class="body-text" style="font-size: 0.84rem; color: var(--text-muted); max-width: 38ch">
+            Decentralized living-room streaming, 24/7 creator FAST channels, Panorama Proof-of-Impression
+            ads, and audited MIT dual-chain USDC payout splitters.
+          </p>
         </div>
+
+        <div>
+          <h3 class="footer-col-title">Platform</h3>
+          <div class="footer-links">
+            <a href="./index.html">Home</a>
+            <a href="./roadmap.html">Roadmap &amp; Hardware</a>
+            <a href="./panorama.html">Panorama Protocol Ads</a>
+            <a href="./developers.html">Developer Documentation</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Open Web3 Ecosystem</h3>
+          <div class="footer-links">
+            <a href="https://fairtradedata.org" target="_blank" rel="noopener noreferrer">Fair Trade Data Protocol</a>
+            <a href="https://www.commentprotocol.com" target="_blank" rel="noopener noreferrer">Comment Protocol</a>
+            <a href="https://ratemy.video" target="_blank" rel="noopener noreferrer">RateMy.video</a>
+            <a href="https://topnews.network" target="_blank" rel="noopener noreferrer">TopNews Network</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <span>&copy; Streamy.Rocks &middot; Open Living-Room Streaming</span>
+        <span>MIT Open-Source &middot; Solana SPL &amp; Ethereum/Base USDC</span>
       </div>
     </footer>
 
@@ -430,24 +461,6 @@ curl -s -X POST https://streamy.rocks/api/devices/pair/start
             panels.forEach((p) => {
               p.classList.toggle("dev-panel--active", p.id === "panel-" + target);
             });
-          });
-        });
-
-        document.querySelectorAll(".copy-btn").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const id = btn.getAttribute("data-copy-target");
-            const el = id ? document.getElementById(id) : null;
-            if (!el) return;
-            try {
-              await navigator.clipboard.writeText(el.textContent || "");
-              const prev = btn.textContent;
-              btn.textContent = "Copied!";
-              setTimeout(() => {
-                btn.textContent = prev;
-              }, 1400);
-            } catch (_err) {
-              btn.textContent = "Select & Copy";
-            }
           });
         });
       })();

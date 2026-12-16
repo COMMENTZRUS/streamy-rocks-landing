@@ -1,19 +1,147 @@
 (function () {
+  /* 1. Scroll-revealed sticky navbar (hidden at scrollY === 0 so hero stays exact) */
   var nav = document.querySelector(".site-nav");
-  if (!nav) return;
-
-  var SHOW_SCROLL_Y = 24;
-
-  function updateNavVisibility() {
-    var y = window.scrollY || window.pageYOffset || 0;
-    if (y > SHOW_SCROLL_Y) {
-      nav.classList.add("site-nav--visible");
-    } else {
-      nav.classList.remove("site-nav--visible");
-    }
+  if (nav) {
+    var SHOW_SCROLL_Y = 24;
+    var updateNavVisibility = function () {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (y > SHOW_SCROLL_Y) {
+        nav.classList.add("site-nav--visible");
+      } else {
+        nav.classList.remove("site-nav--visible");
+      }
+    };
+    window.addEventListener("scroll", updateNavVisibility, { passive: true });
+    window.addEventListener("hashchange", updateNavVisibility, { passive: true });
+    updateNavVisibility();
   }
 
-  window.addEventListener("scroll", updateNavVisibility, { passive: true });
-  window.addEventListener("hashchange", updateNavVisibility, { passive: true });
-  updateNavVisibility();
+  /* 2. Interactive 4-Layer Protocol Architecture Inspector */
+  var stackBtns = document.querySelectorAll("[data-stack-layer]");
+  var stackPanels = document.querySelectorAll("[data-stack-panel]");
+  if (stackBtns.length && stackPanels.length) {
+    stackBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = btn.getAttribute("data-stack-layer");
+        stackBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        stackPanels.forEach(function (p) {
+          p.classList.toggle("is-active", p.getAttribute("data-stack-panel") === idx);
+        });
+      });
+    });
+  }
+
+  /* 3. Interactive Dual-Chain USDC Split Simulator */
+  var splitButtons = document.querySelectorAll("[data-split-preset]");
+  if (splitButtons.length) {
+    var presets = {
+      solo: {
+        creatorPct: 100,
+        collabPct: 0,
+        clipperPct: 0,
+        creatorUsd: "$965.00 USDC",
+        collabUsd: "$0.00 USDC",
+        clipperUsd: "$0.00 USDC",
+        note: "100% of verified net ad revenue ($965.00 of a $1,000 Panorama campaign) settles straight to the creator's USDC wallet."
+      },
+      crew: {
+        creatorPct: 60,
+        collabPct: 30,
+        clipperPct: 10,
+        creatorUsd: "$579.00 USDC",
+        collabUsd: "$289.50 USDC",
+        clipperUsd: "$96.50 USDC",
+        note: "Exact micro-USDC integer split across primary creator (60%), production crew (30%), and viral clippers (10%) in O(1) gas."
+      },
+      network: {
+        creatorPct: 50,
+        collabPct: 35,
+        clipperPct: 15,
+        creatorUsd: "$482.50 USDC",
+        collabUsd: "$337.75 USDC",
+        clipperUsd: "$144.75 USDC",
+        note: "24/7 FAST channel split across channel operator (50%), featured filmmakers (35%), and Panorama UGC promoters (15%)."
+      }
+    };
+
+    var barCreator = document.getElementById("split-bar-creator");
+    var barCollab = document.getElementById("split-bar-collab");
+    var barClipper = document.getElementById("split-bar-clipper");
+    var valCreator = document.getElementById("split-val-creator");
+    var valCollab = document.getElementById("split-val-collab");
+    var valClipper = document.getElementById("split-val-clipper");
+    var splitNote = document.getElementById("split-note");
+
+    var applyPreset = function (key) {
+      var data = presets[key] || presets.crew;
+      if (barCreator) barCreator.style.width = data.creatorPct + "%";
+      if (barCollab) barCollab.style.width = data.collabPct + "%";
+      if (barClipper) barClipper.style.width = data.clipperPct + "%";
+      if (valCreator) valCreator.textContent = data.creatorUsd + " (" + data.creatorPct + "%)";
+      if (valCollab) valCollab.textContent = data.collabUsd + " (" + data.collabPct + "%)";
+      if (valClipper) valClipper.textContent = data.clipperUsd + " (" + data.clipperPct + "%)";
+      if (splitNote) splitNote.textContent = data.note;
+    };
+
+    splitButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var preset = btn.getAttribute("data-split-preset");
+        splitButtons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        applyPreset(preset);
+      });
+    });
+    applyPreset("crew");
+  }
+
+  /* 4. Interactive FAQ Accordion */
+  var faqBtns = document.querySelectorAll(".w3-faq-q");
+  if (faqBtns.length) {
+    faqBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var item = btn.closest(".w3-faq-item");
+        if (!item) return;
+        var isOpen = item.classList.contains("is-open");
+        document.querySelectorAll(".w3-faq-item").forEach(function (other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".w3-faq-q");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!isOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  /* 5. Universal Copy-to-Clipboard for Code Blocks */
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    if (btn.getAttribute("data-copy-bound") === "1") return;
+    btn.setAttribute("data-copy-bound", "1");
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-copy-target");
+      var el = id ? document.getElementById(id) : null;
+      if (!el || !navigator.clipboard) return;
+      navigator.clipboard.writeText(el.textContent || "").then(
+        function () {
+          var prev = btn.textContent;
+          btn.textContent = "Copied ✓";
+          setTimeout(function () {
+            btn.textContent = prev;
+          }, 1500);
+        },
+        function () {
+          btn.textContent = "Select & Copy";
+        }
+      );
+    });
+  });
 })();

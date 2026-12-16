@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -34,20 +34,23 @@
       <div class="site-nav-inner">
         <a class="site-brand" href="./index.html">
           <img src="./favicon.svg" alt="" width="28" height="28" />
-          <span>Streamy.Rocks</span>
+          <span class="site-brand-meta">
+            <span>Streamy.Rocks</span>
+            <span class="site-brand-sub"><span class="w3-live-dot" aria-hidden="true"></span>Solana &amp; ETH USDC · Streamy OS</span>
+          </span>
         </a>
         <nav class="site-nav-links" aria-label="Primary navigation">
           <a class="nav-link nav-link--active" href="./index.html">Home</a>
           <a class="nav-link" href="./roadmap.html">Roadmap</a>
           <a class="nav-link" href="./panorama.html">Panorama Ads</a>
           <a class="nav-link" href="./developers.html">Developer Docs</a>
-          <a class="nav-cta" href="#preorder">Hardware Status</a>
+          <a class="nav-cta" href="#preorder">Hardware Status →</a>
         </nav>
       </div>
     </header>
 
     <main class="page">
-      <!-- Band 1: Hero (exact original Streamy.Rocks header & Alien Glass split card over forest-stream.jpg) -->
+      <!-- Band 1: EXACT PRESERVED Hero (exact original Streamy.Rocks header & Alien Glass split card over forest-stream.jpg) -->
       <section class="band band--hero" aria-label="Streamy.Rocks Hero">
         <div class="card card--contained card--green hero-card">
           <div class="hero-copy">
@@ -85,221 +88,595 @@
         </div>
       </section>
 
-      <!-- Band 2: Where We Are Today (full-bleed frosted green glass) -->
-      <section class="band band--full band--green" aria-labelledby="future-heading">
-        <div class="band-inner">
-          <h2 id="future-heading" class="heading-1">The Future of Streaming is Decentralized</h2>
-          <div class="two-col">
-            <div class="two-col-cell">
-              <h3 class="heading-4 heading-4--ink">Where Streamy Is Today</h3>
-              <p class="body-text">
-                Our core software stack is built and tested end-to-end: the Android TV / AOSP Leanback launcher
-                features multi-row discovery, 24/7 linear FAST channels with a live EPG, QR device pairing,
-                Cast-from-Phone, Continue Watching, Closed Captions (FCC CVAA ready), Parental PIN controls,
-                and an ambient living-room screensaver.
-              </p>
+      <!-- Band 2: Modern Web3 Live Protocol Telemetry Strip -->
+      <section class="w3-telemetry-band" aria-label="Protocol Telemetry">
+        <div class="w3-container">
+          <div class="w3-telemetry-grid">
+            <div class="w3-metric-tile">
+              <div class="w3-metric-label">Settlement Rail</div>
+              <div class="w3-metric-value w3-metric-value--lime">100% USDC</div>
+              <div class="w3-metric-sub">Solana SPL + ETH / Base</div>
             </div>
-            <div class="two-col-cell">
-              <h3 class="heading-4 heading-4--ink">Hardware, FCC &amp; Open Economics</h3>
-              <p class="body-text">
-                While our custom HDMI streaming stick moves through FCC regulatory certification, we are
-                hardening every backend service and smart contract—including our audited MIT dual-chain USDC
-                splitters on Solana and Ethereum/Base and our Panorama Proof-of-Impression ad stack.
-              </p>
+            <div class="w3-metric-tile">
+              <div class="w3-metric-label">Claim Complexity</div>
+              <div class="w3-metric-value">O(1)</div>
+              <div class="w3-metric-sub">&lt;$0.001 Solana Gas Fee</div>
+            </div>
+            <div class="w3-metric-tile">
+              <div class="w3-metric-label">Verified Stack</div>
+              <div class="w3-metric-value">68 / 68 Tests</div>
+              <div class="w3-metric-sub">Streamy OS + 7/7 EVM Audit</div>
+            </div>
+            <div class="w3-metric-tile">
+              <div class="w3-metric-label">Hardware Custody</div>
+              <div class="w3-metric-value">0 Keys</div>
+              <div class="w3-metric-sub">Read-Only Stick · QR Pair</div>
+            </div>
+            <div class="w3-metric-tile">
+              <div class="w3-metric-label">Ad Verification</div>
+              <div class="w3-metric-value">Panorama PoI</div>
+              <div class="w3-metric-sub">Zero-PII · UGC Waterfall</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Band 3: How Streamy Works (dark glass + how-it-works-bg.png + vertical timeline) -->
-      <section class="band band--full band--dark" aria-labelledby="how-heading">
-        <div class="band-bg-image band-bg-image--how" aria-hidden="true"></div>
-        <div class="band-bg-mask band-bg-mask--dark" aria-hidden="true"></div>
-        <div class="band-inner band-inner--front">
-          <h2 id="how-heading" class="heading-1">
-            How Streamy Works:<br />From Open Storage to Your TV
+      <!-- Band 3: Interactive 4-Layer Streamy Protocol Architecture Inspector -->
+      <section class="w3-band w3-band--obsidian" aria-labelledby="stack-heading">
+        <div class="w3-container">
+          <span class="w3-eyebrow"><span class="w3-live-dot" aria-hidden="true"></span>Protocol Architecture</span>
+          <h2 id="stack-heading" class="heading-1">
+            Four Verifiable Layers. <span class="w3-gradient-text">Zero Gatekeepers.</span>
           </h2>
+          <p class="w3-lead">
+            Every step from decentralized video storage and 24/7 FAST scheduling to Panorama
+            Proof-of-Impression verification and dual-chain USDC payout splits is open, auditable,
+            and engineered so private keys never touch the living-room stick.
+          </p>
 
-          <ol class="timeline">
-            <li class="timeline-item">
-              <div class="timeline-marker" aria-hidden="true">
-                <span class="step-badge step-badge--lg">1</span>
-                <span class="timeline-connector"></span>
-              </div>
-              <div class="timeline-body">
-                <h3 class="heading-4">Upload, Token-Gate &amp; Run 24/7 FAST Channels</h3>
-                <p class="body-text">
-                  Creators publish VOD libraries, content-addressed hashes, WebVTT captions, and always-on
-                  linear FAST schedules without centralized gatekeepers deciding who gets distribution.
-                </p>
-              </div>
-            </li>
+          <div class="w3-stack-layout">
+            <div class="w3-stack-list" role="tablist" aria-label="Streamy protocol layers">
+              <button
+                type="button"
+                class="w3-stack-btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-stack-layer="0"
+              >
+                <span class="w3-stack-num">01</span>
+                <div>
+                  <div class="w3-stack-tag">Living-Room Edge</div>
+                  <div class="w3-stack-title">Android TV / AOSP Leanback Shell</div>
+                  <div class="w3-stack-sub">
+                    Multi-row discovery, 24/7 linear FAST EPG, Cast-from-Phone, QR pairing, and FCC CVAA captions.
+                  </div>
+                </div>
+              </button>
 
-            <li class="timeline-item">
-              <div class="timeline-marker" aria-hidden="true">
-                <span class="step-badge step-badge--lg">2</span>
-                <span class="timeline-connector"></span>
-              </div>
-              <div class="timeline-body">
-                <h3 class="heading-4">Democratized Ads via Panorama Protocol</h3>
-                <p class="body-text">
-                  Streamy pairs directly with Panorama&#39;s Proof-of-Impression pipeline, frequency-capped
-                  waterfall (creator manifests, UGC ads, auction, VAST fallback), and Second-Screen QR offers—no
-                  creepy cross-device tracking or opaque middlemen.
-                </p>
-              </div>
-            </li>
+              <button
+                type="button"
+                class="w3-stack-btn"
+                role="tab"
+                aria-selected="false"
+                data-stack-layer="1"
+              >
+                <span class="w3-stack-num">02</span>
+                <div>
+                  <div class="w3-stack-tag">Democratized Ad Layer</div>
+                  <div class="w3-stack-title">Panorama Proof-of-Impression Loop</div>
+                  <div class="w3-stack-sub">
+                    Frequency-capped waterfall (creator manifests, UGC RFV ads, auction, VAST) with Second-Screen QR offers.
+                  </div>
+                </div>
+              </button>
 
-            <li class="timeline-item">
-              <div class="timeline-marker" aria-hidden="true">
-                <span class="step-badge step-badge--lg">3</span>
-                <span class="timeline-connector"></span>
+              <button
+                type="button"
+                class="w3-stack-btn"
+                role="tab"
+                aria-selected="false"
+                data-stack-layer="2"
+              >
+                <span class="w3-stack-num">03</span>
+                <div>
+                  <div class="w3-stack-tag">On-Chain Settlement</div>
+                  <div class="w3-stack-title">Dual-Chain O(1) USDC MultiSplitters</div>
+                  <div class="w3-stack-sub">
+                    Audited MIT constant-time splitters on Solana (sBPF v3) &amp; Ethereum/Base — zero volatile tokens.
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="w3-stack-btn"
+                role="tab"
+                aria-selected="false"
+                data-stack-layer="3"
+              >
+                <span class="w3-stack-num">04</span>
+                <div>
+                  <div class="w3-stack-tag">Open Storage &amp; Social</div>
+                  <div class="w3-stack-title">Content-Addressed Media &amp; Comment Protocol</div>
+                  <div class="w3-stack-sub">
+                    Decentralized CID playback paired with portable, Solana-anchored Comment Protocol watch-page threads.
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="w3-stack-detail">
+              <!-- Layer 01 Panel -->
+              <div class="w3-stack-panel is-active" data-stack-panel="0" role="tabpanel">
+                <div class="w3-stack-detail-top">
+                  <span class="w3-eyebrow" style="margin-bottom: 0">Layer 01 · Living-Room Edge</span>
+                  <a class="copy-btn" style="text-decoration: none" href="./developers.html">Full Spec →</a>
+                </div>
+                <h3 class="heading-2" style="color: var(--text-light-heading); margin-bottom: 0.35rem">
+                  Android TV / AOSP Leanback Shell
+                </h3>
+                <ul class="w3-check-list">
+                  <li>Native Kotlin Leanback UI + Media3 ExoPlayer with 10-foot D-pad &amp; Voice search</li>
+                  <li>24/7 deterministic linear FAST EPG with live offset sync and 10s Up Next countdown</li>
+                  <li>QR Device Activation (<code>streamy.rocks/activate</code>) mints scoped device JWTs — zero wallet keys on hardware</li>
+                  <li>Continue Watching, Kid Mode PIN rating filters, WebVTT Closed Captions (FCC CVAA ready), and Cast-from-Phone</li>
+                </ul>
+                <div class="code-wrap" style="margin-bottom: 0">
+                  <div class="code-header">
+                    <span>GET /api/fast/epg · Live 24/7 Linear Schedule</span>
+                    <button class="copy-btn" type="button" data-copy-target="home-code-layer-0">Copy</button>
+                  </div>
+                  <pre id="home-code-layer-0" class="code-block">{
+  "channel": "indie-docs-24x7",
+  "nowPlaying": {
+    "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+    "offsetSec": 412,
+    "captions": "webvtt-en-us"
+  },
+  "deviceCustody": "read-only-jwt"
+}</pre>
+                </div>
               </div>
-              <div class="timeline-body">
-                <h3 class="heading-4">Instant Dual-Chain USDC Payout Splits</h3>
-                <p class="body-text">
-                  Verified ad revenue settles in <strong>USDC</strong> straight into solo creator wallets or
-                  constant-time <code>O(1)</code> collaborator splitters on <strong>Solana</strong> or
-                  <strong>Ethereum / Base</strong>—while the TV stick stays 100% read-only with zero keys on
-                  hardware.
-                </p>
+
+              <!-- Layer 02 Panel -->
+              <div class="w3-stack-panel" data-stack-panel="1" role="tabpanel">
+                <div class="w3-stack-detail-top">
+                  <span class="w3-eyebrow" style="margin-bottom: 0">Layer 02 · Panorama Protocol</span>
+                  <a class="copy-btn" style="text-decoration: none" href="./panorama.html">Panorama Page →</a>
+                </div>
+                <h3 class="heading-2" style="color: var(--text-light-heading); margin-bottom: 0.35rem">
+                  Panorama Proof-of-Impression Ad Loop
+                </h3>
+                <ul class="w3-check-list">
+                  <li>Server-side HMAC-SHA256 signed impression ingestion prevents spoofed views and bot-farm fraud</li>
+                  <li>Frequency-capped waterfall prioritizes creator manifests, moderated UGC RFV ads, marketplace auction, then VAST fallback</li>
+                  <li>Interactive Second-Screen QR offers appear on the TV Ad Pod HUD without creepy cross-device tracking</li>
+                  <li>RISC Zero / cryptographic verifier unlocks settlement intents only after real playback quartiles complete</li>
+                </ul>
+                <div class="code-wrap" style="margin-bottom: 0">
+                  <div class="code-header">
+                    <span>POST /ads/decision · Panorama Edge Waterfall</span>
+                    <button class="copy-btn" type="button" data-copy-target="home-code-layer-1">Copy</button>
+                  </div>
+                  <pre id="home-code-layer-1" class="code-block">{
+  "publisherId": "pub_streamy",
+  "waterfallTier": "panorama_ugc_rfv",
+  "adPod": { "slot": 1, "total": 2, "skipAfterSec": 5 },
+  "companionQr": "https://streamy.rocks/offer/rfv-412",
+  "proofRequired": "poi-verified-quartile"
+}</pre>
+                </div>
               </div>
-            </li>
-          </ol>
-        </div>
-      </section>
 
-      <!-- Band 4: Community Voices (navy + dark glass + exact 3 portrait cards) -->
-      <section class="band band--navy" aria-labelledby="testimonials-heading">
-        <div class="card card--contained card--dark">
-          <div class="card-pad">
-            <h2 id="testimonials-heading" class="heading-1">Built for Creators, Viewers &amp; Builders</h2>
-            <div class="testimonials-grid">
-              <article class="testimonial-card">
-                <div class="testimonial-media">
-                  <img
-                    src="./assets/images/testimonial-sarah.png"
-                    alt="Sarah, Documentary Filmmaker"
-                    loading="lazy"
-                  />
+              <!-- Layer 03 Panel -->
+              <div class="w3-stack-panel" data-stack-panel="2" role="tabpanel">
+                <div class="w3-stack-detail-top">
+                  <span class="w3-eyebrow" style="margin-bottom: 0">Layer 03 · Dual-Chain USDC</span>
+                  <a class="copy-btn" style="text-decoration: none" href="./developers.html">Splitter Docs →</a>
                 </div>
-                <div class="testimonial-copy">
-                  <h3 class="heading-4">Sarah, Documentary Filmmaker</h3>
-                  <p class="body-text">
-                    &ldquo;Streamy.rocks enables immediate living-room distribution for indie documentaries—and
-                    our whole production crew splits USDC ad revenue automatically.&rdquo;
-                  </p>
+                <h3 class="heading-2" style="color: var(--text-light-heading); margin-bottom: 0.35rem">
+                  Audited O(1) Dual-Chain USDC MultiSplitters
+                </h3>
+                <ul class="w3-check-list">
+                  <li>Solana SPL USDC (<code>streamy-sol-splitter</code>): Anchor 0.30.1, SIMD-0500 sBPF v3 ELF, <code>PAN-M1</code> unallocated balance guard</li>
+                  <li>Ethereum / Base ERC20 USDC (<code>@streamy/eth-splitter</code>): Solidity 0.8.27, 7/7 audit tests passing, EIP-712 gasless meta-txs</li>
+                  <li>Exact checked <code>u128</code> / <code>1e30</code> remainder-preserving math — zero rounding drift across thousands of payouts</li>
+                  <li>Strict executable Solana program-ID rejection &amp; Trust fraud-hold checks before settlement</li>
+                </ul>
+                <div class="code-wrap" style="margin-bottom: 0">
+                  <div class="code-header">
+                    <span>Dual-Chain USDC Batch · Exact Micro-USDC Settlement</span>
+                    <button class="copy-btn" type="button" data-copy-target="home-code-layer-2">Copy</button>
+                  </div>
+                  <pre id="home-code-layer-2" class="code-block">{
+  "currency": "USDC (6 decimals · zero volatile tokens)",
+  "solanaRail": "streamy_usdc_splitter (Anchor 0.30.1 · sBPF v3)",
+  "evmRail": "@streamy/eth-splitter (Solidity 0.8.27 · EIP-712)",
+  "claimComplexity": "O(1) constant gas",
+  "safety": ["PAN-M1 unallocated park", "executable program-ID guard"]
+}</pre>
                 </div>
-              </article>
+              </div>
 
-              <article class="testimonial-card">
-                <div class="testimonial-media">
-                  <img
-                    src="./assets/images/testimonial-tim.png"
-                    alt="Tim, Systems Engineer"
-                    loading="lazy"
-                  />
+              <!-- Layer 04 Panel -->
+              <div class="w3-stack-panel" data-stack-panel="3" role="tabpanel">
+                <div class="w3-stack-detail-top">
+                  <span class="w3-eyebrow w3-eyebrow--cyan" style="margin-bottom: 0">Layer 04 · Open Storage &amp; Threads</span>
+                  <a class="copy-btn" style="text-decoration: none" href="https://www.commentprotocol.com" target="_blank" rel="noopener noreferrer">Comment Protocol →</a>
                 </div>
-                <div class="testimonial-copy">
-                  <h3 class="heading-4">Tim, Systems Engineer</h3>
-                  <p class="body-text">
-                    &ldquo;QR pairing, Cast-from-Phone, and 24/7 FAST channels on open Android TV rails—without
-                    putting private keys anywhere near the living-room stick.&rdquo;
-                  </p>
+                <h3 class="heading-2" style="color: var(--text-light-heading); margin-bottom: 0.35rem">
+                  Content-Addressed Media &amp; Portable Threads
+                </h3>
+                <ul class="w3-check-list">
+                  <li>Content-addressed video storage (CIDs) + edge HLS/DASH caching keep playback fast and censorship-resistant</li>
+                  <li>Every watch page anchors portable, signed discussions via L1 Comment Protocol (<code>data-domain="streamy.rocks"</code>)</li>
+                  <li>Supports built-in USDC Tip Jars and page-scoped commenter prize pools anchored on Solana</li>
+                  <li>Cross-ecosystem compatibility with RateMy.video, Fair Trade Data Protocol, and TopNews</li>
+                </ul>
+                <div class="code-wrap" style="margin-bottom: 0">
+                  <div class="code-header">
+                    <span>HTML · Portable Watch-Page Comment Protocol Embed</span>
+                    <button class="copy-btn" type="button" data-copy-target="home-code-layer-3">Copy</button>
+                  </div>
+                  <pre id="home-code-layer-3" class="code-block">&lt;script
+  src="https://www.commentprotocol.com/embed.js"
+  data-domain="streamy.rocks"
+  data-url="auto"
+  async
+&gt;&lt;/script&gt;</pre>
                 </div>
-              </article>
-
-              <article class="testimonial-card">
-                <div class="testimonial-media">
-                  <img
-                    src="./assets/images/testimonial-kevin.png"
-                    alt="Kevin, Gaming Creator"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="testimonial-copy">
-                  <h3 class="heading-4">Kevin, Gaming Creator</h3>
-                  <p class="body-text">
-                    &ldquo;Democratized Panorama ads mean my community and sponsors can run real living-room
-                    TV spots with verified impressions and transparent payouts.&rdquo;
-                  </p>
-                </div>
-              </article>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Band 5: Manifesto (dark forest-stream.jpg) -->
+      <!-- Band 4: Dual-Chain USDC Rails & Interactive Split Simulator -->
+      <section class="w3-band w3-band--slate" aria-labelledby="rails-heading">
+        <div class="w3-container">
+          <div class="w3-section-head">
+            <div>
+              <span class="w3-eyebrow">Dual-Chain Settlement</span>
+              <h2 id="rails-heading" class="heading-1" style="margin-bottom: 0.35rem">
+                Settle in <span class="w3-gradient-text">Canonical USDC</span> on Solana or Ethereum
+              </h2>
+              <p class="w3-lead" style="margin-bottom: 0">
+                No custom speculative token required. Creators, crews, and clippers receive verified
+                Panorama ad revenue directly in USDC on their preferred chain.
+              </p>
+            </div>
+            <a class="btn btn--outline-mint" href="./developers.html">Inspect Splitter Contracts →</a>
+          </div>
+
+          <div class="w3-rail-grid">
+            <article class="w3-card w3-card--featured">
+              <div class="w3-pill-row">
+                <span class="w3-pill w3-pill--lime"><span class="w3-live-dot" aria-hidden="true"></span>Solana SPL USDC</span>
+                <span class="w3-pill w3-pill--mint">MIT · sBPF v3</span>
+              </div>
+              <h3 class="heading-2" style="color: var(--text-light-heading); margin-bottom: 0.4rem">
+                Solana High-Throughput Rail
+              </h3>
+              <p class="body-text">
+                Built with Anchor 0.30.1 and compiled to SIMD-0500 sBPF v3 ELF binaries. Ideal for
+                high-frequency creator payouts, micro-splits across clippers, and sub-cent claim fees.
+              </p>
+              <div class="w3-spec-strip">
+                <div class="w3-spec-cell">
+                  <span>Gas / Claim</span>
+                  <strong>&lt;$0.001</strong>
+                </div>
+                <div class="w3-spec-cell">
+                  <span>Accounting</span>
+                  <strong>Checked u128</strong>
+                </div>
+                <div class="w3-spec-cell">
+                  <span>Zero-Share Guard</span>
+                  <strong>PAN-M1 Park</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="w3-card">
+              <div class="w3-pill-row">
+                <span class="w3-pill w3-pill--cyan">Ethereum / Base ERC20 USDC</span>
+                <span class="w3-pill w3-pill--mint">MIT · 7/7 Audit PASS</span>
+              </div>
+              <h3 class="heading-2" style="color: var(--text-light-heading); margin-bottom: 0.4rem">
+                EVM &amp; Safe Multisig Rail
+              </h3>
+              <p class="body-text">
+                Clean-room Solidity 0.8.27 splitter clones with EIP-712 gasless relayed share updates,
+                <code>1e30</code> remainder-preserving precision, and full Safe / smart-account safety.
+              </p>
+              <div class="w3-spec-strip">
+                <div class="w3-spec-cell">
+                  <span>Compiler</span>
+                  <strong>Solc 0.8.27</strong>
+                </div>
+                <div class="w3-spec-cell">
+                  <span>Meta-Tx</span>
+                  <strong>EIP-712 Relayed</strong>
+                </div>
+                <div class="w3-spec-cell">
+                  <span>Regression Suite</span>
+                  <strong>7/7 Passing</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Interactive Split Visualizer -->
+          <div class="w3-split-box" aria-label="Interactive USDC revenue split preview">
+            <div class="w3-split-header">
+              <div>
+                <div class="w3-metric-label" style="margin-bottom: 0.2rem">Interactive O(1) Split Preview · $1,000.00 Verified Panorama Campaign</div>
+                <h3 class="heading-4" style="color: var(--text-light-heading); margin: 0">
+                  Zero-Drift Micro-USDC Distribution (96.5% Creator Pool · 3.5% Protocol Goods)
+                </h3>
+              </div>
+              <div class="w3-seg-control" role="group" aria-label="Revenue split presets">
+                <button type="button" class="w3-seg-btn" data-split-preset="solo" aria-pressed="false">Solo Creator</button>
+                <button type="button" class="w3-seg-btn is-active" data-split-preset="crew" aria-pressed="true">Film Crew</button>
+                <button type="button" class="w3-seg-btn" data-split-preset="network" aria-pressed="false">FAST Channel</button>
+              </div>
+            </div>
+
+            <div class="w3-split-bar" aria-hidden="true">
+              <div id="split-bar-creator" class="w3-split-seg--creator" style="width: 60%"></div>
+              <div id="split-bar-collab" class="w3-split-seg--collab" style="width: 30%"></div>
+              <div id="split-bar-clipper" class="w3-split-seg--clipper" style="width: 10%"></div>
+            </div>
+
+            <div class="w3-split-legend">
+              <div class="w3-split-item">
+                <div class="w3-split-item-label"><span class="w3-dot w3-dot--creator"></span>Primary Creator / Channel</div>
+                <div id="split-val-creator" class="w3-split-item-val">$579.00 USDC (60%)</div>
+              </div>
+              <div class="w3-split-item">
+                <div class="w3-split-item-label"><span class="w3-dot w3-dot--collab"></span>Collaborators / Crew</div>
+                <div id="split-val-collab" class="w3-split-item-val">$289.50 USDC (30%)</div>
+              </div>
+              <div class="w3-split-item">
+                <div class="w3-split-item-label"><span class="w3-dot w3-dot--clipper"></span>Clippers / UGC Promoters</div>
+                <div id="split-val-clipper" class="w3-split-item-val">$96.50 USDC (10%)</div>
+              </div>
+            </div>
+
+            <p id="split-note" class="body-text" style="margin-top: 0.9rem; font-size: 0.84rem; color: var(--text-muted)">
+              Exact micro-USDC integer split across primary creator (60%), production crew (30%), and viral clippers (10%) in O(1) gas.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 5: Community Voices (Modern Web3 Bento Cards preserving all 3 portraits) -->
+      <section class="w3-band w3-band--obsidian" aria-labelledby="testimonials-heading">
+        <div class="w3-container">
+          <span class="w3-eyebrow">Ecosystem Voices</span>
+          <h2 id="testimonials-heading" class="heading-1">
+            Built for Creators, Viewers &amp; Builders
+          </h2>
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <div class="testimonial-media">
+                <img
+                  src="./assets/images/testimonial-sarah.png"
+                  alt="Sarah, Documentary Filmmaker"
+                  loading="lazy"
+                />
+              </div>
+              <div class="testimonial-copy">
+                <span class="w3-pill w3-pill--lime" style="width: fit-content">Indie Filmmaker · Crew Split</span>
+                <h3 class="heading-4">Sarah, Documentary Filmmaker</h3>
+                <p class="body-text">
+                  &ldquo;Streamy.rocks enables immediate living-room distribution for indie documentaries—and
+                  our whole production crew splits USDC ad revenue automatically.&rdquo;
+                </p>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-media">
+                <img
+                  src="./assets/images/testimonial-tim.png"
+                  alt="Tim, Systems Engineer"
+                  loading="lazy"
+                />
+              </div>
+              <div class="testimonial-copy">
+                <span class="w3-pill w3-pill--cyan" style="width: fit-content">Systems Engineer · Zero-Key TV</span>
+                <h3 class="heading-4">Tim, Systems Engineer</h3>
+                <p class="body-text">
+                  &ldquo;QR pairing, Cast-from-Phone, and 24/7 FAST channels on open Android TV rails—without
+                  putting private keys anywhere near the living-room stick.&rdquo;
+                </p>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-media">
+                <img
+                  src="./assets/images/testimonial-kevin.png"
+                  alt="Kevin, Gaming Creator"
+                  loading="lazy"
+                />
+              </div>
+              <div class="testimonial-copy">
+                <span class="w3-pill w3-pill--mint" style="width: fit-content">Gaming Creator · Panorama UGC</span>
+                <h3 class="heading-4">Kevin, Gaming Creator</h3>
+                <p class="body-text">
+                  &ldquo;Democratized Panorama ads mean my community and sponsors can run real living-room
+                  TV spots with verified impressions and transparent payouts.&rdquo;
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 6: Manifesto (Preserved dark forest-stream.jpg backdrop + modern Web3 polish) -->
       <section class="band band--full band--dark band--manifesto" aria-labelledby="manifesto-heading">
         <div class="band-bg-image band-bg-image--forest" aria-hidden="true"></div>
         <div class="band-bg-mask band-bg-mask--black" aria-hidden="true"></div>
         <div class="band-inner band-inner--md band-inner--front">
-          <h2 id="manifesto-heading" class="heading-1">Democratized Ads. Creator-Owned TV.</h2>
-          <p class="body-text">
+          <span class="w3-eyebrow">Open Living-Room Manifesto</span>
+          <h2 id="manifesto-heading" class="heading-1">
+            Democratized Ads. <span class="w3-gradient-text">Creator-Owned TV.</span>
+          </h2>
+          <p class="w3-lead" style="color: #dcebe1">
             Should black-box algorithms and ad-tech monopolies decide who gets seen—and take half the
             revenue? Streamy × Panorama puts cryptographic proof-of-impression, open UGC advertising, and
             direct-to-TV creator channels into everyone&#39;s living room.
           </p>
           <div class="button-group">
-            <a class="btn btn--outline-mint" href="./panorama.html">Explore Panorama Integration</a>
-            <a class="btn btn--solid-mint" href="./developers.html">Read Developer Docs</a>
+            <a class="btn btn--solid-lime" href="./panorama.html">Explore Panorama Integration →</a>
+            <a class="btn btn--glass" href="./developers.html">Read Developer Docs</a>
           </div>
         </div>
       </section>
 
-      <!-- Band 6: Staircase Setup (navy + dark glass + 4 olive-green ascending bars) -->
-      <section class="band band--navy" aria-labelledby="setup-heading">
-        <div class="card card--contained card--dark">
-          <div class="card-pad">
-            <h2 id="setup-heading" class="heading-1">The Streamy.Rocks Experience:</h2>
+      <!-- Band 7: The Streamy.Rocks Experience (Modern 4-Step Track) -->
+      <section class="w3-band w3-band--slate" aria-labelledby="setup-heading">
+        <div class="w3-container">
+          <span class="w3-eyebrow">Living-Room Onboarding</span>
+          <h2 id="setup-heading" class="heading-1">The Streamy.Rocks Experience</h2>
+          <p class="w3-lead">
+            Plug into any HDMI port, pair from your phone in seconds, and stream decentralized VOD &amp;
+            24/7 FAST channels with verifiable ad splits.
+          </p>
 
-            <div class="staircase">
-              <div class="staircase-bars" aria-hidden="true">
-                <div class="staircase-bar staircase-bar--1">1</div>
-                <div class="staircase-bar staircase-bar--2">2</div>
-                <div class="staircase-bar staircase-bar--3">3</div>
-                <div class="staircase-bar staircase-bar--4">4</div>
+          <div class="w3-steps-grid">
+            <article class="w3-step-card">
+              <div class="w3-step-top">
+                <span class="w3-step-index">STEP 01</span>
+                <span class="status-badge status-badge--done">Ready</span>
               </div>
+              <h3 class="heading-4" style="color: var(--text-light-heading)">Plug In &amp; Pair via QR</h3>
+              <p class="body-text" style="font-size: 0.85rem">
+                Scan the 10-foot activation QR at <code>streamy.rocks/activate</code> to mint a scoped
+                device JWT—zero seed phrases or keys on your TV.
+              </p>
+              <div class="w3-step-progress"><div class="w3-step-progress-fill" style="width: 25%"></div></div>
+            </article>
 
-              <ol class="staircase-steps">
-                <li class="staircase-step">
-                  <span class="step-badge step-badge--md" aria-hidden="true">1</span>
-                  <h3 class="heading-4">Plug In &amp; Pair via QR Code (streamy.rocks/activate)</h3>
-                </li>
-                <li class="staircase-step">
-                  <span class="step-badge step-badge--md" aria-hidden="true">2</span>
-                  <h3 class="heading-4">Watch VOD, 24/7 FAST Channels &amp; Cast from Phone</h3>
-                </li>
-                <li class="staircase-step">
-                  <span class="step-badge step-badge--md" aria-hidden="true">3</span>
-                  <h3 class="heading-4">Monetize with Verifiable Panorama Protocol Ads</h3>
-                </li>
-                <li class="staircase-step">
-                  <span class="step-badge step-badge--md" aria-hidden="true">4</span>
-                  <h3 class="heading-4">Claim Instant USDC Splits on Solana or Ethereum/Base</h3>
-                </li>
-              </ol>
+            <article class="w3-step-card">
+              <div class="w3-step-top">
+                <span class="w3-step-index">STEP 02</span>
+                <span class="status-badge status-badge--done">Ready</span>
+              </div>
+              <h3 class="heading-4" style="color: var(--text-light-heading)">Watch VOD &amp; 24/7 FAST</h3>
+              <p class="body-text" style="font-size: 0.85rem">
+                Browse decentralized catalogs, tune into always-on creator FAST EPG channels, or cast
+                directly from your phone with Continue Watching.
+              </p>
+              <div class="w3-step-progress"><div class="w3-step-progress-fill" style="width: 50%"></div></div>
+            </article>
+
+            <article class="w3-step-card">
+              <div class="w3-step-top">
+                <span class="w3-step-index">STEP 03</span>
+                <span class="status-badge status-badge--done">Ready</span>
+              </div>
+              <h3 class="heading-4" style="color: var(--text-light-heading)">Verifiable Panorama Ads</h3>
+              <p class="body-text" style="font-size: 0.85rem">
+                Respectful, frequency-capped TV spots and UGC creator campaigns verified via
+                cryptographic Proof-of-Impression and Second-Screen QR offers.
+              </p>
+              <div class="w3-step-progress"><div class="w3-step-progress-fill" style="width: 75%"></div></div>
+            </article>
+
+            <article class="w3-step-card">
+              <div class="w3-step-top">
+                <span class="w3-step-index">STEP 04</span>
+                <span class="status-badge status-badge--done">Ready</span>
+              </div>
+              <h3 class="heading-4" style="color: var(--text-light-heading)">Claim O(1) USDC Splits</h3>
+              <p class="body-text" style="font-size: 0.85rem">
+                Creators, production crews, and clippers claim exact micro-USDC balances in one click on
+                Solana SPL or Ethereum/Base ERC20.
+              </p>
+              <div class="w3-step-progress"><div class="w3-step-progress-fill" style="width: 100%"></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 8: Frequently Asked Questions (Modern Web3 Accordion) -->
+      <section class="w3-band w3-band--obsidian" aria-labelledby="faq-heading">
+        <div class="w3-container" style="max-width: 900px">
+          <span class="w3-eyebrow">FAQ</span>
+          <h2 id="faq-heading" class="heading-1">Common Questions</h2>
+
+          <div class="w3-faq-list">
+            <div class="w3-faq-item is-open">
+              <button type="button" class="w3-faq-q" aria-expanded="true">
+                <span>Do viewers or creators need a custom crypto token to use Streamy?</span>
+                <span class="w3-faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="w3-faq-a">
+                No. Streamy settles 100% in canonical <strong>USDC</strong> (digital US dollars) on Solana
+                or Ethereum/Base. Viewers simply plug in and watch like any modern TV stick—zero wallet
+                popups or seed phrases on the TV hardware.
+              </div>
+            </div>
+
+            <div class="w3-faq-item">
+              <button type="button" class="w3-faq-q" aria-expanded="false">
+                <span>Where is the Streamy HDMI streaming stick in FCC approval?</span>
+                <span class="w3-faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="w3-faq-a">
+                Our custom HDMI stick is currently progressing through FCC hardware regulatory certification.
+                Meanwhile, the complete Streamy OS backend (68/68 tests passing), Android TV Leanback shell
+                with FCC CVAA WebVTT captions, Panorama PoI ad stack, and MIT dual-chain USDC splitters are
+                built and ready for creator pilots.
+              </div>
+            </div>
+
+            <div class="w3-faq-item">
+              <button type="button" class="w3-faq-q" aria-expanded="false">
+                <span>How does Streamy protect creator earnings if a TV stick is lost or shared?</span>
+                <span class="w3-faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="w3-faq-a">
+                The living-room TV stick is strictly <strong>read-only</strong> and holds zero private keys
+                or withdrawal permissions. Payout destinations, collaborator split percentages, and USDC
+                claims are managed exclusively from the authenticated web dashboard.
+              </div>
+            </div>
+
+            <div class="w3-faq-item">
+              <button type="button" class="w3-faq-q" aria-expanded="false">
+                <span>How do brands and indie creators run ads via Panorama Protocol?</span>
+                <span class="w3-faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="w3-faq-a">
+                Brands post campaign briefs or run direct spots through Panorama Protocol without $25k+ CTV
+                gatekeepers. Creators can also fulfill UGC Request for Video (RFV) briefs and earn verified
+                USDC payouts settled automatically by our on-chain MultiSplitters.
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Band 7: Bottom Status & Pre-Order (full-bleed frosted green glass) -->
+      <!-- Band 9: Hardware Status & Pre-Order CTA (Signature Frosted Mint Glass Band) -->
       <section id="preorder" class="band band--full band--green" aria-labelledby="preorder-heading">
         <div class="band-inner">
+          <span class="kicker-pill kicker-pill--dark">Hardware &amp; Launch Status</span>
           <h2 id="preorder-heading" class="heading-1">Ready to Rock with Streamy?</h2>
           <div class="two-col">
             <div class="two-col-cell">
               <h3 class="heading-4 heading-4--ink">Join the decentralized living-room movement</h3>
               <p class="body-text">
-                Our Streamy HDMI streaming stick is currently progressing through FCC certification while
-                Streamy OS, Panorama democratized ads, and dual-chain USDC payout splitters are live in
-                staging and ready for creator pilots.
+                Our Streamy HDMI streaming stick is progressing through FCC certification while Streamy OS,
+                Panorama democratized ads, and dual-chain USDC payout splitters are built, tested, and ready
+                for creator pilots.
               </p>
               <div class="button-group">
                 <a class="btn btn--outline-dark" href="./roadmap.html">View Full Roadmap</a>
-                <a class="btn btn--solid-lime" href="./developers.html">Build on Streamy OS</a>
+                <a class="btn btn--solid-lime" href="./developers.html">Build on Streamy OS →</a>
               </div>
             </div>
             <div class="two-col-cell">
@@ -308,15 +685,15 @@
                 <ul class="metric-list">
                   <li class="metric-item">
                     <span>Streamy OS Microservices</span>
-                    <strong>57/57 Tests Passing</strong>
+                    <strong>68/68 Tests Passing</strong>
                   </li>
                   <li class="metric-item">
                     <span>Dual-Chain USDC Splitters</span>
-                    <strong>Solana + ETH / Base (MIT)</strong>
+                    <strong>Solana sBPF v3 + ETH 0.8.27</strong>
                   </li>
                   <li class="metric-item">
                     <span>Democratized Ad Network</span>
-                    <strong>Panorama PoI + UGC Waterfall</strong>
+                    <strong>Panorama PoI + UGC RFV</strong>
                   </li>
                   <li class="metric-item">
                     <span>HDMI Stick Hardware</span>
@@ -332,13 +709,41 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <span>&copy; Streamy.Rocks &middot; Decentralized Living-Room Streaming</span>
-        <div class="footer-links">
-          <a href="./index.html">Home</a>
-          <a href="./roadmap.html">Roadmap</a>
-          <a href="./panorama.html">Panorama Ads</a>
-          <a href="./developers.html">Developer Docs</a>
+        <div>
+          <a class="site-brand" href="./index.html" style="margin-bottom: 0.65rem">
+            <img src="./favicon.svg" alt="" width="28" height="28" />
+            <span>Streamy.Rocks</span>
+          </a>
+          <p class="body-text" style="font-size: 0.84rem; color: var(--text-muted); max-width: 38ch">
+            Decentralized living-room streaming, 24/7 creator FAST channels, Panorama Proof-of-Impression
+            ads, and audited MIT dual-chain USDC payout splitters.
+          </p>
         </div>
+
+        <div>
+          <h3 class="footer-col-title">Platform</h3>
+          <div class="footer-links">
+            <a href="./index.html">Home</a>
+            <a href="./roadmap.html">Roadmap &amp; Hardware</a>
+            <a href="./panorama.html">Panorama Protocol Ads</a>
+            <a href="./developers.html">Developer Documentation</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Open Web3 Ecosystem</h3>
+          <div class="footer-links">
+            <a href="https://fairtradedata.org" target="_blank" rel="noopener noreferrer">Fair Trade Data Protocol</a>
+            <a href="https://www.commentprotocol.com" target="_blank" rel="noopener noreferrer">Comment Protocol</a>
+            <a href="https://ratemy.video" target="_blank" rel="noopener noreferrer">RateMy.video</a>
+            <a href="https://topnews.network" target="_blank" rel="noopener noreferrer">TopNews Network</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <span>&copy; Streamy.Rocks &middot; Open Living-Room Streaming</span>
+        <span>MIT Open-Source &middot; Solana SPL &amp; Ethereum/Base USDC</span>
       </div>
     </footer>
   </body>
