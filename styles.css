@@ -248,6 +248,26 @@ a {
   transform: translateY(-1px);
 }
 
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(148, 197, 255, 0.24);
+  background: rgba(14, 24, 38, 0.8);
+  color: var(--text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.nav-toggle:hover {
+  border-color: var(--border-cyan);
+  background: rgba(56, 189, 248, 0.14);
+}
+
 /* ==========================================================================
    BRAND-NEW CINEMATIC HERO OVER EXACT forest-stream.jpg + streamy-stick.webp
    ========================================================================== */
@@ -675,12 +695,16 @@ code {
   border-radius: 6px;
   background: rgba(56, 189, 248, 0.1);
   color: var(--cyan-bright);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 pre code {
   padding: 0;
   background: transparent;
   color: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 /* ==========================================================================
@@ -1620,22 +1644,139 @@ pre code {
 }
 
 @media (max-width: 780px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .site-nav {
+    top: 10px;
+    padding: 0 12px;
+  }
+
   .site-nav-inner {
-    border-radius: 18px;
+    border-radius: 22px;
     flex-wrap: wrap;
-    padding: 10px 14px;
+    padding: 8px 10px 8px 14px;
+    gap: 0;
   }
 
   .site-brand-pill {
     display: none;
   }
 
+  .nav-toggle {
+    display: inline-flex;
+  }
+
   .site-nav-links {
-    flex-wrap: wrap;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 10px 4px 6px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .site-nav.site-nav--open .site-nav-links {
+    display: flex;
+  }
+
+  .nav-link,
+  .nav-cta {
+    width: 100%;
+    justify-content: center;
+    padding: 11px 14px;
+    margin-left: 0;
+    font-size: 0.92rem;
+  }
+
+  .hero-stage {
+    min-height: 0;
+    padding: 36px 0 28px;
+  }
+
+  .hero-stage--compact {
+    padding: 44px 0 36px;
+  }
+
+  .hero-grid {
+    gap: 28px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    padding: 5px 11px;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
+    margin-bottom: 14px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.96rem;
+    margin-bottom: 20px;
+  }
+
+  .hardware-pedestal {
+    max-width: 340px;
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .telemetry-dock {
+    margin-top: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dock-cell {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .dock-cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .dock-cell:last-child {
+    grid-column: span 2;
+    border-right: 0;
+    border-bottom: 0;
   }
 
   .section {
-    padding: 58px 0;
+    padding: 54px 0;
+  }
+
+  .section-lead {
+    font-size: 0.95rem;
+    margin-bottom: 26px;
+  }
+
+  .bento-card,
+  .rail-card,
+  .voice-card,
+  .console-window,
+  .timeline-card,
+  .split-sim {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .bento-card,
+  .rail-card,
+  .voice-card {
+    padding: 20px;
+  }
+
+  .console-body {
+    padding: 18px 16px;
+  }
+
+  .console-topbar > span {
+    display: none;
   }
 
   .rails-grid,
@@ -1651,23 +1792,165 @@ pre code {
     grid-column: span 12;
   }
 
+  .spec-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 12px;
+  }
+
+  .split-sim {
+    padding: 20px 16px;
+  }
+
+  .seg-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .seg-btn {
+    flex: 1;
+    text-align: center;
+    padding: 8px 8px;
+    font-size: 0.72rem;
+  }
+
+  .cta-panel {
+    padding: 24px 18px;
+    gap: 24px;
+  }
+
+  .status-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .status-row strong {
+    text-align: left;
+  }
+
+  .manifesto-banner {
+    padding: 64px 0;
+  }
+
+  .timeline::before {
+    left: 15px;
+  }
+
+  .timeline-item {
+    padding-left: 44px;
+  }
+
+  .timeline-node {
+    left: 0;
+    width: 32px;
+    height: 32px;
+    font-size: 0.72rem;
+    border-radius: 10px;
+  }
+
+  .timeline-card {
+    padding: 18px 16px;
+  }
+
+  .dev-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .dev-tab {
+    padding: 10px 10px;
+    font-size: 0.8rem;
+    text-align: center;
+    border-radius: 12px;
+  }
+
+  .code-block {
+    padding: 12px;
+    font-size: 0.74rem;
+  }
+
+  .api-table-wrap {
+    overflow-x: visible;
+    background: transparent;
+    border: 0;
+  }
+
+  .api-table,
+  .api-table tbody,
+  .api-table tr,
+  .api-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .api-table thead {
+    display: none;
+  }
+
+  .api-table tr {
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: rgba(6, 10, 16, 0.85);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .api-table tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .api-table td {
+    padding: 3px 0;
+    border-bottom: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .api-table td:first-child {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cyan-bright);
+    margin-bottom: 2px;
+  }
+}
+
+@media (max-width: 520px) {
   .telemetry-dock {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dock-cell {
+    padding: 13px 12px;
+  }
+
+  .dock-val {
+    font-size: 1.1rem;
+  }
+
+  .journey-grid {
+    grid-template-columns: 1fr;
   }
 
   .spec-row {
     grid-template-columns: 1fr;
   }
 
-  .cta-panel {
-    padding: 26px 20px;
+  .layer-btn {
+    padding: 14px;
+    gap: 12px;
   }
-}
 
-@media (max-width: 520px) {
-  .telemetry-dock,
-  .journey-grid {
-    grid-template-columns: 1fr;
+  .faq-q {
+    padding: 15px 16px;
+    font-size: 0.94rem;
+  }
+
+  .faq-a {
+    padding: 0 16px 16px;
+    font-size: 0.88rem;
   }
 
   .hero-actions {
@@ -1677,5 +1960,17 @@ pre code {
 
   .btn {
     width: 100%;
+    padding: 12px 18px;
+  }
+
+  .footer-grid {
+    padding: 36px 16px 26px;
+    gap: 24px;
+  }
+
+  .footer-bottom {
+    padding: 16px 16px 24px;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

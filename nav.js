@@ -1,14 +1,34 @@
 (function () {
-  /* 1. Floating pill navbar: hidden at scrollY === 0 so the hero breathes cleanly */
+  /* 1. Floating pill navbar + mobile menu drawer */
   var nav = document.querySelector(".site-nav");
   if (nav) {
     var SHOW_SCROLL_Y = 24;
+    var navToggle = nav.querySelector(".nav-toggle");
+    var setMenuOpen = function (open) {
+      nav.classList.toggle("site-nav--open", open);
+      if (navToggle) navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
     var updateNav = function () {
       var y = window.scrollY || window.pageYOffset || 0;
-      nav.classList.toggle("site-nav--visible", y > SHOW_SCROLL_Y);
+      var visible = y > SHOW_SCROLL_Y;
+      nav.classList.toggle("site-nav--visible", visible);
+      if (!visible) setMenuOpen(false);
     };
+    if (navToggle) {
+      navToggle.addEventListener("click", function () {
+        setMenuOpen(!nav.classList.contains("site-nav--open"));
+      });
+    }
+    nav.querySelectorAll(".site-nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setMenuOpen(false);
+      });
+    });
     window.addEventListener("scroll", updateNav, { passive: true });
     window.addEventListener("hashchange", updateNav, { passive: true });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 780) setMenuOpen(false);
+    });
     updateNav();
   }
 
