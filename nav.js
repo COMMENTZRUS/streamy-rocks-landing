@@ -1,22 +1,18 @@
 (function () {
-  /* 1. Scroll-revealed sticky navbar (hidden at scrollY === 0 so hero stays exact) */
+  /* 1. Floating pill navbar: hidden at scrollY === 0 so the hero breathes cleanly */
   var nav = document.querySelector(".site-nav");
   if (nav) {
     var SHOW_SCROLL_Y = 24;
-    var updateNavVisibility = function () {
+    var updateNav = function () {
       var y = window.scrollY || window.pageYOffset || 0;
-      if (y > SHOW_SCROLL_Y) {
-        nav.classList.add("site-nav--visible");
-      } else {
-        nav.classList.remove("site-nav--visible");
-      }
+      nav.classList.toggle("site-nav--visible", y > SHOW_SCROLL_Y);
     };
-    window.addEventListener("scroll", updateNavVisibility, { passive: true });
-    window.addEventListener("hashchange", updateNavVisibility, { passive: true });
-    updateNavVisibility();
+    window.addEventListener("scroll", updateNav, { passive: true });
+    window.addEventListener("hashchange", updateNav, { passive: true });
+    updateNav();
   }
 
-  /* 2. Interactive 4-Layer Protocol Architecture Inspector */
+  /* 2. Interactive 4-Layer Protocol Console */
   var stackBtns = document.querySelectorAll("[data-stack-layer]");
   var stackPanels = document.querySelectorAll("[data-stack-panel]");
   if (stackBtns.length && stackPanels.length) {
@@ -36,8 +32,8 @@
   }
 
   /* 3. Interactive Dual-Chain USDC Split Simulator */
-  var splitButtons = document.querySelectorAll("[data-split-preset]");
-  if (splitButtons.length) {
+  var splitBtns = document.querySelectorAll("[data-split-preset]");
+  if (splitBtns.length) {
     var presets = {
       solo: {
         creatorPct: 100,
@@ -87,10 +83,10 @@
       if (splitNote) splitNote.textContent = data.note;
     };
 
-    splitButtons.forEach(function (btn) {
+    splitBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var preset = btn.getAttribute("data-split-preset");
-        splitButtons.forEach(function (b) {
+        splitBtns.forEach(function (b) {
           var active = b === btn;
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", active ? "true" : "false");
@@ -102,16 +98,16 @@
   }
 
   /* 4. Interactive FAQ Accordion */
-  var faqBtns = document.querySelectorAll(".w3-faq-q");
+  var faqBtns = document.querySelectorAll(".faq-q");
   if (faqBtns.length) {
     faqBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var item = btn.closest(".w3-faq-item");
+        var item = btn.closest(".faq-item");
         if (!item) return;
         var isOpen = item.classList.contains("is-open");
-        document.querySelectorAll(".w3-faq-item").forEach(function (other) {
+        document.querySelectorAll(".faq-item").forEach(function (other) {
           other.classList.remove("is-open");
-          var ob = other.querySelector(".w3-faq-q");
+          var ob = other.querySelector(".faq-q");
           if (ob) ob.setAttribute("aria-expanded", "false");
         });
         if (!isOpen) {
@@ -122,10 +118,27 @@
     });
   }
 
-  /* 5. Universal Copy-to-Clipboard for Code Blocks */
-  document.querySelectorAll(".copy-btn").forEach(function (btn) {
-    if (btn.getAttribute("data-copy-bound") === "1") return;
-    btn.setAttribute("data-copy-bound", "1");
+  /* 5. Developer Docs Tabs */
+  var devTabs = document.querySelectorAll(".dev-tab");
+  var devPanels = document.querySelectorAll(".dev-panel");
+  if (devTabs.length && devPanels.length) {
+    devTabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-tab");
+        devTabs.forEach(function (t) {
+          var active = t === btn;
+          t.classList.toggle("dev-tab--active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        devPanels.forEach(function (p) {
+          p.classList.toggle("dev-panel--active", p.id === "panel-" + target);
+        });
+      });
+    });
+  }
+
+  /* 6. Universal Copy-to-Clipboard */
+  document.querySelectorAll(".copy-btn[data-copy-target]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var id = btn.getAttribute("data-copy-target");
       var el = id ? document.getElementById(id) : null;

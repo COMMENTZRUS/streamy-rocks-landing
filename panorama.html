@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -25,109 +25,107 @@
       <div class="site-nav-inner">
         <a class="site-brand" href="./index.html">
           <img src="./favicon.svg" alt="" width="28" height="28" />
-          <span class="site-brand-meta">
-            <span>Streamy.Rocks</span>
-            <span class="site-brand-sub"><span class="w3-live-dot" aria-hidden="true"></span>Solana &amp; ETH USDC · Streamy OS</span>
-          </span>
+          <span>Streamy.Rocks</span>
+          <span class="site-brand-pill"><span class="live-dot" aria-hidden="true"></span>USDC Ready</span>
         </a>
         <nav class="site-nav-links" aria-label="Primary navigation">
           <a class="nav-link" href="./index.html">Home</a>
           <a class="nav-link" href="./roadmap.html">Roadmap</a>
           <a class="nav-link nav-link--active" href="./panorama.html">Panorama Ads</a>
-          <a class="nav-link" href="./developers.html">Developer Docs</a>
+          <a class="nav-link" href="./developers.html">Docs</a>
           <a class="nav-cta" href="./index.html#preorder">Hardware Status →</a>
         </nav>
       </div>
     </header>
 
     <main class="page">
-      <!-- Hero -->
-      <section class="band band--hero band--hero-compact">
-        <div class="card card--contained card--green">
-          <div class="card-pad">
-            <span class="kicker-pill kicker-pill--dark">Streamy × Panorama Protocol</span>
-            <h1 class="heading-1">Democratized Ads Across the Streamy Video Platform</h1>
-            <p class="body-text" style="max-width: 66ch">
-              Legacy Connected TV ad networks lock out independent creators, take up to 50% in opaque
-              ad-tech taxes, and fund bot-farm impressions. By integrating <strong>Panorama Protocol</strong>
-              natively into Streamy OS, any creator can monetize living-room video and any brand or
-              community can buy cryptographically verified TV impressions—settled transparently in USDC.
-            </p>
-            <div class="button-group">
-              <a class="btn btn--outline-dark" href="#ad-flow">How the Proof Loop Works</a>
-              <a class="btn btn--solid-lime" href="./developers.html">Panorama Edge API Docs</a>
-            </div>
+      <!-- Compact Cinematic Page Hero over forest-stream.jpg -->
+      <section class="hero-stage hero-stage--compact">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="container" style="position: relative; z-index: 2">
+          <div class="hero-eyebrow"><span class="live-dot" aria-hidden="true"></span>Streamy × Panorama Protocol</div>
+          <h1 class="hero-title" style="max-width: 19ch">
+            Democratized Ads Across the <span class="grad-text">Streamy Platform.</span>
+          </h1>
+          <p class="hero-subtitle" style="max-width: 66ch">
+            Legacy Connected TV ad networks lock out independent creators, take up to 50% in opaque
+            ad-tech taxes, and fund bot-farm impressions. By integrating <strong>Panorama Protocol</strong>
+            natively into Streamy OS, any creator can monetize living-room video and any brand can buy
+            cryptographically verified TV impressions—settled transparently in USDC.
+          </p>
+          <div class="hero-actions" style="margin-bottom: 0">
+            <a class="btn btn--primary" href="#ad-flow">How the Proof Loop Works →</a>
+            <a class="btn btn--glass" href="./developers.html">Panorama Edge API Docs</a>
           </div>
         </div>
       </section>
 
-      <!-- Why Democratized Ads -->
-      <section class="band band--full band--green" aria-labelledby="why-panorama-heading">
-        <div class="band-inner">
-          <h2 id="why-panorama-heading" class="heading-1">Open Ad Economics for Creators, Brands &amp; Viewers</h2>
-          <div class="two-col">
-            <div class="two-col-cell">
-              <h3 class="heading-4 heading-4--ink">For Creators &amp; Channel Operators</h3>
-              <p class="body-text">
-                Monetize from your very first VOD upload or 24/7 FAST channel—no arbitrary watch-hour
-                gatekeeping. Creators can run direct sponsor manifests, opt into Panorama marketplace
-                demand, or submit moderated <strong>UGC creator ads</strong>, with earnings split
-                automatically among co-creators in <strong>Solana SPL USDC</strong> or
-                <strong>Ethereum/Base ERC20 USDC</strong>.
+      <!-- Open Ad Economics -->
+      <section class="section" aria-labelledby="why-panorama-heading">
+        <div class="container">
+          <div class="section-kicker">Open Ad Economics</div>
+          <h2 id="why-panorama-heading" class="section-title">Aligned Incentives for Creators, Brands &amp; Viewers</h2>
+          <div class="grid-2">
+            <article class="bento-card bento-card--emerald">
+              <span class="pill pill--emerald" style="width: fit-content">Creators &amp; FAST Operators</span>
+              <h3 class="card-title">Monetize From Upload #1</h3>
+              <p class="card-copy">
+                Monetize your first VOD upload or 24/7 FAST channel—no arbitrary watch-hour gatekeeping.
+                Run direct sponsor manifests, opt into Panorama marketplace demand, or submit moderated
+                <strong>UGC creator ads</strong>, with earnings split automatically among co-creators in
+                <strong>Solana SPL USDC</strong> or <strong>Ethereum/Base ERC20 USDC</strong>.
               </p>
-            </div>
-            <div class="two-col-cell">
-              <h3 class="heading-4 heading-4--ink">For Advertisers &amp; Local Businesses</h3>
-              <p class="body-text">
-                Pay only for real, cryptographically attested living-room playback—not bot traffic.
-                Panorama&#39;s Proof-of-Impression (PoI) pipeline verifies quartile and completion
-                milestones, enforces per-viewer frequency caps so ads stay respectful, and attaches
-                interactive <strong>Second-Screen QR offers</strong> directly on the TV HUD.
+            </article>
+
+            <article class="bento-card bento-card--accent">
+              <span class="pill pill--cyan" style="width: fit-content">Advertisers &amp; Indie Brands</span>
+              <h3 class="card-title">Pay Only for Verified Living-Room Views</h3>
+              <p class="card-copy">
+                Pay only for real, cryptographically attested playback—never bot farms. Panorama&#39;s
+                Proof-of-Impression (PoI) pipeline verifies quartile and completion milestones, enforces
+                per-viewer frequency caps so ads stay respectful, and attaches interactive
+                <strong>Second-Screen QR offers</strong> directly on the TV HUD.
               </p>
-            </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- End-to-End Integration Architecture Timeline -->
-      <section id="ad-flow" class="band band--full band--dark" aria-labelledby="flow-heading">
-        <div class="band-bg-image band-bg-image--how" aria-hidden="true"></div>
-        <div class="band-bg-mask band-bg-mask--dark" aria-hidden="true"></div>
-        <div class="band-inner band-inner--front">
-          <h2 id="flow-heading" class="heading-1">How Streamy × Panorama Works End-to-End</h2>
+      <!-- End-to-End Integration Architecture -->
+      <section id="ad-flow" class="section section--alt" aria-labelledby="flow-heading">
+        <div class="container">
+          <div class="section-kicker">End-to-End Pipeline</div>
+          <h2 id="flow-heading" class="section-title">How Streamy × Panorama Works</h2>
 
-          <div class="flow-strip" aria-label="Panorama integration pipeline">
-            <div class="flow-node">
-              <div class="flow-node-step">Step 1 · Edge</div>
-              <div class="flow-node-title">Panorama Edge</div>
-              <p class="flow-node-desc">Waterfall decision, frequency cap, signed decisionToken &amp; QR offer</p>
-            </div>
-            <div class="flow-node">
-              <div class="flow-node-step">Step 2 · TV</div>
-              <div class="flow-node-title">Media3 ExoPlayer</div>
-              <p class="flow-node-desc">Ad Pod HUD, skip policy, durable offline event queue</p>
-            </div>
-            <div class="flow-node">
-              <div class="flow-node-step">Step 3 · Proof</div>
-              <div class="flow-node-title">PoI Verifier</div>
-              <p class="flow-node-desc">RISC Zero / signed proof check unlocks settlement intent</p>
-            </div>
-            <div class="flow-node">
-              <div class="flow-node-step">Step 4 · Payout</div>
-              <div class="flow-node-title">Dual-Chain USDC</div>
-              <p class="flow-node-desc">Trust fraud-hold check → Solana or ETH/Base MultiSplitter</p>
-            </div>
+          <div class="journey-grid" style="margin-bottom: 40px">
+            <article class="journey-card">
+              <span class="journey-step">STEP 01 · EDGE</span>
+              <h3 class="card-title">Panorama Edge</h3>
+              <p class="card-copy" style="font-size: 0.86rem">Waterfall decision, frequency cap, signed decisionToken &amp; QR offer.</p>
+            </article>
+            <article class="journey-card">
+              <span class="journey-step">STEP 02 · TV</span>
+              <h3 class="card-title">Media3 ExoPlayer</h3>
+              <p class="card-copy" style="font-size: 0.86rem">Ad Pod HUD, skip policy, durable offline event queue.</p>
+            </article>
+            <article class="journey-card">
+              <span class="journey-step">STEP 03 · PROOF</span>
+              <h3 class="card-title">PoI Verifier</h3>
+              <p class="card-copy" style="font-size: 0.86rem">RISC Zero / HMAC proof verification unlocks settlement intent.</p>
+            </article>
+            <article class="journey-card">
+              <span class="journey-step">STEP 04 · PAYOUT</span>
+              <h3 class="card-title">Dual-Chain USDC</h3>
+              <p class="card-copy" style="font-size: 0.86rem">Trust fraud-hold check → Solana or ETH/Base MultiSplitter.</p>
+            </article>
           </div>
 
           <ol class="timeline">
             <li class="timeline-item">
-              <div class="timeline-marker" aria-hidden="true">
-                <span class="step-badge step-badge--lg">1</span>
-                <span class="timeline-connector"></span>
-              </div>
-              <div class="timeline-body">
-                <h3 class="heading-4">100%-Fill Ad Waterfall &amp; Frequency Capping (<code>services/panorama-edge</code>)</h3>
-                <p class="body-text">
+              <div class="timeline-node" aria-hidden="true">01</div>
+              <div class="timeline-card">
+                <h3 class="card-title">100%-Fill Ad Waterfall &amp; Frequency Capping (<code>services/panorama-edge</code>)</h3>
+                <p class="card-copy">
                   Every preroll, midroll, or postroll slot runs through a deterministic waterfall:
                   <strong>Creator Manifest → Moderated UGC Ads → Panorama Auction → VAST/VMAP Fallback →
                   Streamy House Promo</strong>. Per-viewer hourly frequency caps prevent ad fatigue, and
@@ -138,13 +136,10 @@
             </li>
 
             <li class="timeline-item">
-              <div class="timeline-marker" aria-hidden="true">
-                <span class="step-badge step-badge--lg">2</span>
-                <span class="timeline-connector"></span>
-              </div>
-              <div class="timeline-body">
-                <h3 class="heading-4">Signed Playback Telemetry &amp; Proof-of-Impression (<code>panorama-proof-worker</code>)</h3>
-                <p class="body-text">
+              <div class="timeline-node" aria-hidden="true">02</div>
+              <div class="timeline-card">
+                <h3 class="card-title">Signed Playback Telemetry &amp; Proof-of-Impression (<code>panorama-proof-worker</code>)</h3>
+                <p class="card-copy">
                   <code>PanoramaPlaybackOrchestrator</code> on Android TV tracks <code>start</code>,
                   <code>quartile</code>, and <code>complete</code> milestones with durable local queue
                   persistence for spotty Wi-Fi. Events are HMAC-signed at the edge and verified by
@@ -154,13 +149,10 @@
             </li>
 
             <li class="timeline-item">
-              <div class="timeline-marker" aria-hidden="true">
-                <span class="step-badge step-badge--lg">3</span>
-                <span class="timeline-connector"></span>
-              </div>
-              <div class="timeline-body">
-                <h3 class="heading-4">Trust &amp; Anti-Fraud Gate (<code>services/settlement-bridge</code> + <code>services/trust-api</code>)</h3>
-                <p class="body-text">
+              <div class="timeline-node" aria-hidden="true">03</div>
+              <div class="timeline-card">
+                <h3 class="card-title">Trust &amp; Anti-Fraud Gate (<code>services/settlement-bridge</code> + <code>services/trust-api</code>)</h3>
+                <p class="card-copy">
                   Client TV devices can never spoof a payout destination: <code>settlement-bridge</code>
                   resolves the authoritative <code>channelId</code> server-side and checks
                   <code>trust-api</code> for active <code>fraudHold</code> flags before recording pending
@@ -170,19 +162,16 @@
             </li>
 
             <li class="timeline-item">
-              <div class="timeline-marker" aria-hidden="true">
-                <span class="step-badge step-badge--lg">4</span>
-                <span class="timeline-connector"></span>
-              </div>
-              <div class="timeline-body">
-                <h3 class="heading-4">Native Solana &amp; EVM USDC MultiSplitter Settlement (<code>services/payouts</code>)</h3>
-                <p class="body-text">
+              <div class="timeline-node" aria-hidden="true">04</div>
+              <div class="timeline-card">
+                <h3 class="card-title">Native Solana &amp; EVM USDC MultiSplitter Settlement (<code>services/payouts</code>)</h3>
+                <p class="card-copy">
                   Panorama Market runs live on <strong>Solana Mainnet-Beta</strong> with audited sBPF v3 programs
                   (<code>ANaRsxFPsw6CSfsHw9iAb9qa85fCswDwy2gntK5qEpzA</code> and Panorama Splitter
                   <code>BraVN2Vj4poPhZubdhdfdh9WykVZKuwXz4pHFboAjkXZ</code>), including the dedicated
                   <code>streamy_video</code> split engine for Primary Creators, Collaborators, and Clippers—plus
                   <strong>Ethereum / Base ERC20 USDC</strong> MultiSplitters with <code>PAN-M1</code> unallocated
-                  protection. Service-to-service calls authenticate via <code>x-panorama-service-token</code>.
+                  protection.
                 </p>
               </div>
             </li>
@@ -190,85 +179,79 @@
         </div>
       </section>
 
-      <!-- Comparison Grid -->
-      <section class="band band--navy" aria-labelledby="compare-heading">
-        <div class="card card--contained card--dark">
-          <div class="card-pad">
-            <h2 id="compare-heading" class="heading-1">Legacy CTV Ad-Tech vs. Streamy × Panorama</h2>
-            <div class="three-col">
-              <div class="glass-subcard">
-                <h3 class="heading-4">Verifiable Impressions</h3>
-                <p class="body-text">
-                  <strong>Legacy CTV:</strong> Self-reported CSVs plagued by spoofed SSAI and bot views.
-                </p>
-                <p class="body-text">
-                  <strong>Streamy × Panorama:</strong> Cryptographic Proof-of-Impression + signed
-                  <code>decisionToken</code> replay protection before settlement.
-                </p>
-              </div>
+      <!-- Legacy vs Streamy Comparison -->
+      <section class="section" aria-labelledby="compare-heading">
+        <div class="container">
+          <div class="section-kicker">Why It Matters</div>
+          <h2 id="compare-heading" class="section-title">Legacy CTV Ad-Tech vs. Streamy × Panorama</h2>
 
-              <div class="glass-subcard">
-                <h3 class="heading-4">Open UGC &amp; Sponsor Access</h3>
-                <p class="body-text">
-                  <strong>Legacy CTV:</strong> $25k+ minimums and walled-garden DSP contracts lock out
-                  indie brands.
-                </p>
-                <p class="body-text">
-                  <strong>Streamy × Panorama:</strong> Creators and community sponsors browse Panorama&#39;s
-                  <strong>UGC Request for Video (RFV)</strong> brief board, submit moderated video ads directly
-                  into the living-room auction, and earn USDC bounties + rev-share splits.
-                </p>
-              </div>
+          <div class="grid-3">
+            <article class="bento-card">
+              <span class="pill pill--cyan" style="width: fit-content">01 · Proof</span>
+              <h3 class="card-title">Verifiable Impressions</h3>
+              <p class="card-copy" style="margin-bottom: 10px">
+                <strong style="color: var(--text-muted)">Legacy CTV:</strong> Self-reported CSVs plagued by spoofed SSAI and bot views.
+              </p>
+              <p class="card-copy">
+                <strong style="color: var(--emerald-bright)">Streamy × Panorama:</strong> Cryptographic Proof-of-Impression + signed <code>decisionToken</code> replay protection before settlement.
+              </p>
+            </article>
 
-              <div class="glass-subcard">
-                <h3 class="heading-4">Instant USDC Splits</h3>
-                <p class="body-text">
-                  <strong>Legacy CTV:</strong> Net-60/90 wire transfers, opaque rev-share deductions, and
-                  manual team accounting.
-                </p>
-                <p class="body-text">
-                  <strong>Streamy × Panorama:</strong> Exact integer micro-USDC batches routed to solo
-                  wallets or constant-time MIT MultiSplitters on Solana &amp; ETH/Base.
-                </p>
-              </div>
-            </div>
+            <article class="bento-card">
+              <span class="pill pill--emerald" style="width: fit-content">02 · Open Access</span>
+              <h3 class="card-title">Open UGC &amp; RFV Board</h3>
+              <p class="card-copy" style="margin-bottom: 10px">
+                <strong style="color: var(--text-muted)">Legacy CTV:</strong> $25k+ minimums and walled-garden DSP contracts lock out indie brands.
+              </p>
+              <p class="card-copy">
+                <strong style="color: var(--emerald-bright)">Streamy × Panorama:</strong> Creators &amp; sponsors use Panorama&#39;s <strong>UGC Request for Video (RFV)</strong> board for USDC bounties + rev-share splits.
+              </p>
+            </article>
+
+            <article class="bento-card">
+              <span class="pill pill--indigo" style="width: fit-content">03 · Instant Settlement</span>
+              <h3 class="card-title">Instant USDC Splits</h3>
+              <p class="card-copy" style="margin-bottom: 10px">
+                <strong style="color: var(--text-muted)">Legacy CTV:</strong> Net-60/90 wire transfers, opaque deductions, and manual team accounting.
+              </p>
+              <p class="card-copy">
+                <strong style="color: var(--emerald-bright)">Streamy × Panorama:</strong> Exact integer micro-USDC batches routed to solo wallets or O(1) MIT MultiSplitters on Solana &amp; ETH/Base.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
       <!-- Manifesto CTA -->
-      <section class="band band--full band--dark band--manifesto">
-        <div class="band-bg-image band-bg-image--forest" aria-hidden="true"></div>
-        <div class="band-bg-mask band-bg-mask--black" aria-hidden="true"></div>
-        <div class="band-inner band-inner--md band-inner--front">
-          <h2 class="heading-1">Build With Streamy × Panorama</h2>
-          <p class="body-text">
+      <section class="manifesto-banner">
+        <div class="manifesto-inner">
+          <h2 class="section-title">Build With <span class="grad-text">Streamy × Panorama</span></h2>
+          <p class="section-lead" style="margin: 0 auto 28px; color: #dbe9f4">
             Inspect the Panorama Edge endpoints, Proof-of-Impression schemas, and dual-chain USDC splitter
             contracts in our Developer Docs.
           </p>
-          <div class="button-group">
-            <a class="btn btn--solid-mint" href="./developers.html">Open Developer Docs</a>
-            <a class="btn btn--outline-mint" href="./roadmap.html">View Launch Roadmap</a>
+          <div class="hero-actions" style="justify-content: center; margin-bottom: 0">
+            <a class="btn btn--primary" href="./developers.html">Open Developer Docs →</a>
+            <a class="btn btn--glass" href="./roadmap.html">View Launch Roadmap</a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="site-footer-inner">
+      <div class="footer-grid">
         <div>
-          <a class="site-brand" href="./index.html" style="margin-bottom: 0.65rem">
+          <a class="site-brand" href="./index.html" style="margin-bottom: 12px">
             <img src="./favicon.svg" alt="" width="28" height="28" />
             <span>Streamy.Rocks</span>
           </a>
-          <p class="body-text" style="font-size: 0.84rem; color: var(--text-muted); max-width: 38ch">
+          <p class="card-copy" style="max-width: 38ch; font-size: 0.88rem; color: var(--text-muted)">
             Decentralized living-room streaming, 24/7 creator FAST channels, Panorama Proof-of-Impression
             ads, and audited MIT dual-chain USDC payout splitters.
           </p>
         </div>
-
         <div>
-          <h3 class="footer-col-title">Platform</h3>
+          <h3 class="footer-heading">Platform</h3>
           <div class="footer-links">
             <a href="./index.html">Home</a>
             <a href="./roadmap.html">Roadmap &amp; Hardware</a>
@@ -276,9 +259,8 @@
             <a href="./developers.html">Developer Documentation</a>
           </div>
         </div>
-
         <div>
-          <h3 class="footer-col-title">Open Web3 Ecosystem</h3>
+          <h3 class="footer-heading">Open Web3 Ecosystem</h3>
           <div class="footer-links">
             <a href="https://fairtradedata.org" target="_blank" rel="noopener noreferrer">Fair Trade Data Protocol</a>
             <a href="https://www.commentprotocol.com" target="_blank" rel="noopener noreferrer">Comment Protocol</a>
@@ -287,8 +269,7 @@
           </div>
         </div>
       </div>
-
-      <div class="site-footer-bottom">
+      <div class="footer-bottom">
         <span>&copy; Streamy.Rocks &middot; Open Living-Room Streaming</span>
         <span>MIT Open-Source &middot; Solana SPL &amp; Ethereum/Base USDC</span>
       </div>

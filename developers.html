@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -25,77 +25,83 @@
       <div class="site-nav-inner">
         <a class="site-brand" href="./index.html">
           <img src="./favicon.svg" alt="" width="28" height="28" />
-          <span class="site-brand-meta">
-            <span>Streamy.Rocks</span>
-            <span class="site-brand-sub"><span class="w3-live-dot" aria-hidden="true"></span>Solana &amp; ETH USDC · Streamy OS</span>
-          </span>
+          <span>Streamy.Rocks</span>
+          <span class="site-brand-pill"><span class="live-dot" aria-hidden="true"></span>USDC Ready</span>
         </a>
         <nav class="site-nav-links" aria-label="Primary navigation">
           <a class="nav-link" href="./index.html">Home</a>
           <a class="nav-link" href="./roadmap.html">Roadmap</a>
           <a class="nav-link" href="./panorama.html">Panorama Ads</a>
-          <a class="nav-link nav-link--active" href="./developers.html">Developer Docs</a>
+          <a class="nav-link nav-link--active" href="./developers.html">Docs</a>
           <a class="nav-cta" href="./index.html#preorder">Hardware Status →</a>
         </nav>
       </div>
     </header>
 
     <main class="page">
-      <!-- Hero -->
-      <section class="band band--hero band--hero-compact">
-        <div class="card card--contained card--green">
-          <div class="card-pad">
-            <span class="kicker-pill kicker-pill--dark">Streamy OS Developer Hub</span>
-            <h1 class="heading-1">Developer Documentation</h1>
-            <p class="body-text" style="max-width: 66ch">
-              Everything you need to run the <strong>Streamy OS</strong> stack locally, integrate with
-              <strong>Panorama Edge</strong> democratized ads, deploy our MIT dual-chain
-              <strong>USDC Payout Splitters</strong> (Solana + Ethereum/Base), or build on the Android
-              TV Leanback shell.
-            </p>
-            <div class="button-group">
-              <a class="btn btn--outline-dark" href="./panorama.html">Panorama Ad Architecture</a>
-              <a class="btn btn--solid-lime" href="./roadmap.html">Roadmap &amp; Status</a>
-            </div>
+      <!-- Compact Cinematic Page Hero over forest-stream.jpg -->
+      <section class="hero-stage hero-stage--compact">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="container" style="position: relative; z-index: 2">
+          <div class="hero-eyebrow"><span class="live-dot" aria-hidden="true"></span>Streamy OS Developer Hub</div>
+          <h1 class="hero-title">Developer <span class="grad-text">Documentation.</span></h1>
+          <p class="hero-subtitle" style="max-width: 66ch">
+            Everything you need to integrate with <strong>Streamy OS</strong> REST APIs, connect to
+            <strong>Panorama Edge</strong> democratized ads, query our MIT dual-chain
+            <strong>USDC Payout Splitters</strong> (Solana + Ethereum/Base), or pair with the Android TV
+            Leanback shell.
+          </p>
+          <div class="hero-actions" style="margin-bottom: 0">
+            <a class="btn btn--primary" href="./panorama.html">Panorama Ad Architecture →</a>
+            <a class="btn btn--glass" href="./roadmap.html">Roadmap &amp; Status</a>
           </div>
         </div>
       </section>
 
-      <!-- Interactive Developer Hub Card -->
-      <section class="band band--navy" aria-label="Developer Documentation Tabs">
-        <div class="card card--contained card--dark">
-          <div class="card-pad">
-            <div class="dev-tabs" role="tablist" aria-label="Documentation sections">
-              <button class="dev-tab dev-tab--active" role="tab" aria-selected="true" data-tab="quickstart">
-                Architecture &amp; Quickstart
-              </button>
-              <button class="dev-tab" role="tab" aria-selected="false" data-tab="api">
-                REST API Reference
-              </button>
-              <button class="dev-tab" role="tab" aria-selected="false" data-tab="contracts">
-                Dual-Chain USDC Splitters
-              </button>
-              <button class="dev-tab" role="tab" aria-selected="false" data-tab="android">
-                Android TV &amp; Hardware
-              </button>
+      <!-- Interactive Developer Hub -->
+      <section class="section" aria-label="Developer Documentation Tabs">
+        <div class="container">
+          <div class="console-window">
+            <div class="console-topbar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted)">
+                docs.streamy.rocks // public-reference
+              </span>
+              <span class="pill pill--emerald">MIT Open Spec</span>
             </div>
 
-            <!-- TAB 1: Architecture & Quickstart -->
-            <div id="panel-quickstart" class="dev-panel dev-panel--active" role="tabpanel">
-              <h2 class="heading-2">Platform Architecture &amp; Public Integration</h2>
-              <p class="body-text">
-                Streamy pairs public living-room REST APIs and embeddable Comment Protocol threads with
-                open-source MIT dual-chain USDC payout splitters (Solana + Ethereum/Base) and Panorama
-                Edge ad verification. External integrators connect via public HTTP endpoints and open-source
-                SDKs — no private repository access required.
-              </p>
+            <div class="console-body">
+              <div class="dev-tabs" role="tablist" aria-label="Documentation sections">
+                <button class="dev-tab dev-tab--active" role="tab" aria-selected="true" data-tab="quickstart">
+                  Architecture &amp; Quickstart
+                </button>
+                <button class="dev-tab" role="tab" aria-selected="false" data-tab="api">
+                  REST API Reference
+                </button>
+                <button class="dev-tab" role="tab" aria-selected="false" data-tab="contracts">
+                  Dual-Chain USDC Splitters
+                </button>
+                <button class="dev-tab" role="tab" aria-selected="false" data-tab="android">
+                  Android TV &amp; Hardware
+                </button>
+              </div>
 
-              <div class="code-wrap">
-                <div class="code-header">
-                  <span>bash · public API quick check</span>
-                  <button class="copy-btn" type="button" data-copy-target="code-quickstart">Copy</button>
-                </div>
-                <pre id="code-quickstart" class="code-block"># 1. Check live Streamy web health &amp; Panorama Edge integration
+              <!-- TAB 1: Architecture & Quickstart -->
+              <div id="panel-quickstart" class="dev-panel dev-panel--active" role="tabpanel">
+                <h2 class="section-title" style="font-size: 1.65rem">Platform Architecture &amp; Public Integration</h2>
+                <p class="section-lead" style="margin-bottom: 20px">
+                  Streamy pairs public living-room REST APIs and embeddable Comment Protocol threads with
+                  open-source MIT dual-chain USDC payout splitters (Solana + Ethereum/Base) and Panorama
+                  Edge ad verification. External integrators connect via public HTTP endpoints and open-source
+                  SDKs — no private repository access required.
+                </p>
+
+                <div class="code-wrap">
+                  <div class="code-header">
+                    <span>bash · public API quick check</span>
+                    <button class="copy-btn" type="button" data-copy-target="code-quickstart">Copy</button>
+                  </div>
+                  <pre id="code-quickstart" class="code-block"># 1. Check live Streamy web health &amp; Panorama Edge integration
 curl -s https://streamy.rocks/api/health
 
 # 2. Fetch public 24/7 FAST schedule or creator earnings summary (read-only)
@@ -103,300 +109,304 @@ curl -s https://streamy.rocks/api/fast/epg
 
 # 3. Embed per-video Comment Protocol threads on any watch page
 # &lt;script src="https://www.commentprotocol.com/embed.js" data-domain="streamy.rocks" data-url="auto" async&gt;&lt;/script&gt;</pre>
-              </div>
-
-              <h3 class="heading-4" style="margin-top: 1.5em">Service Port Map</h3>
-              <div class="api-table-wrap">
-                <table class="api-table">
-                  <thead>
-                    <tr>
-                      <th>Service</th>
-                      <th>Default Port</th>
-                      <th>Responsibility</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>channel-graph-api</code></td>
-                      <td><code>:5101</code></td>
-                      <td>Channel timelines, QR device pairing, Cast-to-TV, Continue Watching, Kid Mode PINs, Search, 24/7 FAST EPG</td>
-                    </tr>
-                    <tr>
-                      <td><code>media-indexer</code></td>
-                      <td><code>:5102</code></td>
-                      <td>Ingests uploads, likes, saves, and offline TV interaction queue replays</td>
-                    </tr>
-                    <tr>
-                      <td><code>panorama-edge</code></td>
-                      <td><code>:5103</code></td>
-                      <td>Ad decision waterfall, frequency capping, Ad Pod HUD + QR metadata, HMAC-signed telemetry</td>
-                    </tr>
-                    <tr>
-                      <td><code>payouts</code></td>
-                      <td><code>:5104</code></td>
-                      <td>Creator micro-USDC ledger, fraud-checked settlement batches, Solana &amp; EVM USDC disbursement</td>
-                    </tr>
-                    <tr>
-                      <td><code>trust-api</code></td>
-                      <td><code>:5105</code></td>
-                      <td>Moderation queue, fraud-hold status, and audit logging</td>
-                    </tr>
-                    <tr>
-                      <td><code>ugc-ads-api</code></td>
-                      <td><code>:5106</code></td>
-                      <td>Creator ad submission, moderation review, and publishing into Panorama Edge</td>
-                    </tr>
-                    <tr>
-                      <td><code>telemetry-api</code></td>
-                      <td><code>:5107</code></td>
-                      <td>Pilot SLO metrics ingestion and latency reporting</td>
-                    </tr>
-                    <tr>
-                      <td><code>comments-api</code></td>
-                      <td><code>:5108</code></td>
-                      <td>Comment Protocol thread binding, playback context, and embeddable threads</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- TAB 2: REST API Reference -->
-            <div id="panel-api" class="dev-panel" role="tabpanel">
-              <h2 class="heading-2">Core Living-Room, Ad &amp; Payout Endpoints</h2>
-              <p class="body-text">
-                Mutating internal Streamy OS endpoints require either a scoped Bearer JWT
-                (<code>Authorization: Bearer &lt;token&gt;</code>) or <code>x-streamy-key</code>. Outbound calls to
-                Panorama Market API (<code>/settlement/intents/*</code>, <code>/ecosystem/link-events</code>,
-                <code>/v1/splits/*</code>) authenticate with <code>x-panorama-service-token</code>.
-              </p>
-
-              <div class="api-table-wrap">
-                <table class="api-table">
-                  <thead>
-                    <tr>
-                      <th>Domain</th>
-                      <th>Method</th>
-                      <th>Endpoint</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>TV Pairing</td>
-                      <td><span class="method-pill">POST</span></td>
-                      <td><code>/devices/pair/start</code></td>
-                      <td>Issues 6-char activation code + <code>verificationUriComplete</code> for QR display</td>
-                    </tr>
-                    <tr>
-                      <td>TV Pairing</td>
-                      <td><span class="method-pill">POST</span></td>
-                      <td><code>/devices/pair/confirm</code></td>
-                      <td>Confirms code from phone (<code>/activate</code>) and mints scoped 30d <code>tv-device</code> JWT</td>
-                    </tr>
-                    <tr>
-                      <td>TV Pairing</td>
-                      <td><span class="method-pill">GET</span></td>
-                      <td><code>/devices/pair/poll/:deviceCode</code></td>
-                      <td>TV polls until <code>approved</code> (returns <code>userId</code> + <code>deviceToken</code>)</td>
-                    </tr>
-                    <tr>
-                      <td>Cast-to-TV</td>
-                      <td><span class="method-pill">POST</span></td>
-                      <td><code>/devices/:deviceId/cast</code></td>
-                      <td>Queues a video + caption URI + resume timestamp from phone/web to paired TV</td>
-                    </tr>
-                    <tr>
-                      <td>Cast-to-TV</td>
-                      <td><span class="method-pill">GET</span></td>
-                      <td><code>/devices/:deviceId/cast/next</code></td>
-                      <td>TV consumes next FIFO cast command (delivered exactly once)</td>
-                    </tr>
-                    <tr>
-                      <td>Discovery</td>
-                      <td><span class="method-pill">GET</span></td>
-                      <td><code>/catalog/home/:userId</code></td>
-                      <td>Multi-row Tubi/Roku catalog filtered by parental rating (Continue Watching, FAST, Trending, Genres)</td>
-                    </tr>
-                    <tr>
-                      <td>Discovery</td>
-                      <td><span class="method-pill">GET</span></td>
-                      <td><code>/catalog/search?q=&amp;maxRating=</code></td>
-                      <td>Searches titles, creators, genres, and decentralized content hashes / CIDs</td>
-                    </tr>
-                    <tr>
-                      <td>FAST EPG</td>
-                      <td><span class="method-pill">GET</span></td>
-                      <td><code>/fast/epg</code></td>
-                      <td>Deterministic wall-clock 24/7 linear schedule (<code>nowPlaying.offsetSec</code> + <code>upNext</code>)</td>
-                    </tr>
-                    <tr>
-                      <td>Progress</td>
-                      <td><span class="method-pill">PUT</span></td>
-                      <td><code>/channels/:userId/progress/:videoId</code></td>
-                      <td>Saves playback position (auto-completes at &ge;95%) for cross-device Continue Watching</td>
-                    </tr>
-                    <tr>
-                      <td>Parental</td>
-                      <td><span class="method-pill">PUT</span></td>
-                      <td><code>/profiles/:userId/parental</code></td>
-                      <td>Sets <code>maxRating</code> (<code>TV-G</code>..<code>TV-MA</code>), <code>kidMode</code>, and scrypt-hashed PIN</td>
-                    </tr>
-                    <tr>
-                      <td>Panorama Ads</td>
-                      <td><span class="method-pill">POST</span></td>
-                      <td><code>/ads/decision</code></td>
-                      <td>Runs frequency-capped waterfall; returns <code>winner</code>, <code>pod</code>, <code>companionQr</code>, <code>decisionToken</code></td>
-                    </tr>
-                    <tr>
-                      <td>Panorama Ads</td>
-                      <td><span class="method-pill">POST</span></td>
-                      <td><code>/ads/events</code></td>
-                      <td>Accepts signed playback/impression events with replay deduplication</td>
-                    </tr>
-                    <tr>
-                      <td>USDC Payouts</td>
-                      <td><span class="method-pill">PUT</span></td>
-                      <td><code>/channels/:channelId/payout-destination</code></td>
-                      <td>Binds channel to <code>chainFamily: "solana" | "evm"</code> USDC wallet or MultiSplitter</td>
-                    </tr>
-                    <tr>
-                      <td>USDC Payouts</td>
-                      <td><span class="method-pill">GET</span></td>
-                      <td><code>/earnings/:channelId/summary</code></td>
-                      <td>Read-only TV-safe USDC summary (zero keys, zero RPC calls)</td>
-                    </tr>
-                    <tr>
-                      <td>USDC Payouts</td>
-                      <td><span class="method-pill">POST</span></td>
-                      <td><code>/settlements/run</code></td>
-                      <td>Checks <code>trust-api</code> fraud holds, computes integer 80/20 split, dispatches Solana/EVM USDC</td>
-                    </tr>
-                    <tr>
-                      <td>Panorama Splits</td>
-                      <td><span class="method-pill">POST</span></td>
-                      <td><code>/channels/:channelId/panorama-split-epoch</code></td>
-                      <td>Computes a Panorama <code>streamy_video</code> epoch (Primary + Collaborators + Clippers) via <code>/v1/splits</code></td>
-                    </tr>
-                    <tr>
-                      <td>Panorama Splits</td>
-                      <td><span class="method-pill">GET</span></td>
-                      <td><code>/channels/:channelId/panorama-split-proof/:epochIndex/:wallet</code></td>
-                      <td>Fetches Merkle claim proof for creator, collaborator, or clipper wallets on Panorama Splitter</td>
-                    </tr>
-                    <tr>
-                      <td>Panorama RFV</td>
-                      <td><span class="method-pill">GET/POST</span></td>
-                      <td><code>/v1/rfv/requests</code> &amp; <code>/submissions</code></td>
-                      <td>UGC Request for Video brand brief board and creator video pitch submissions with USDC bounties</td>
-                    </tr>
-                    <tr>
-                      <td>Comments</td>
-                      <td><span class="method-pill">EMBED</span></td>
-                      <td><code>https://www.commentprotocol.com/embed.js</code></td>
-                      <td>Per-video watch-page threads (<code>data-domain=&quot;streamy.rocks&quot;</code>, <code>data-url=&quot;auto&quot;</code>, USDC Tip Jar, page-scoped prize pools &amp; Solana Memo anchored)</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- TAB 3: Dual-Chain USDC Splitters -->
-            <div id="panel-contracts" class="dev-panel" role="tabpanel">
-              <h2 class="heading-2">Dual-Chain MIT USDC Payout Splitters</h2>
-              <p class="body-text">
-                Streamy OS settles strictly in <strong>USDC (6 decimals)</strong> across both
-                <strong>Solana</strong> (native to Panorama Protocol with zero bridging) and
-                <strong>Ethereum / Base</strong>. Both implementations are clean-room MIT-licensed
-                Constant-Time Splitters (<code>O(1)</code> deposits &amp; withdrawals) with remainder-preserving
-                accounting that eliminates dust-griefing.
-              </p>
-
-              <div class="two-col" style="margin-top: 1em">
-                <div class="glass-subcard">
-                  <h3 class="heading-4">Solana · Panorama Splitter (sBPF v3) &amp; FTDP SPL USDC</h3>
-                  <p class="body-text">
-                    Integrates with Panorama&#39;s audited Solana Mainnet-Beta sBPF v3 programs and open-source
-                    MIT SPL USDC splitter contracts hardened with <code>PAN-M1 / SC-03</code>
-                    zero-share unallocated parking, checked <code>u128</code> math, and Squads multisig admin handoff.
-                  </p>
-                  <ul class="body-text" style="padding-left: 1.2em; margin-top: 0.5em">
-                    <li>Panorama Market (Mainnet): <code>ANaRsxFPsw6CSfsHw9iAb9qa85fCswDwy2gntK5qEpzA</code></li>
-                    <li>Panorama Splitter (Mainnet): <code>BraVN2Vj4poPhZubdhdfdh9WykVZKuwXz4pHFboAjkXZ</code></li>
-                    <li>Panorama Market / Splitter (Devnet): <code>6NSU4y7nZggS6xSj9k6ChFgyU2DyTBZpVCq74wjg2hKY</code> / <code>E9q52F6RRPGMb4yatWW1AzyNEiMuB9FhMpDcWvwrQuJf</code></li>
-                    <li>Mainnet USDC: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code></li>
-                    <li>Devnet USDC: <code>4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU</code></li>
-                  </ul>
                 </div>
 
-                <div class="glass-subcard">
-                  <h3 class="heading-4">Ethereum &amp; Base · MIT EVM USDC Splitter (Solidity 0.8.27)</h3>
-                  <p class="body-text">
-                    MIT-licensed EVM constant-time USDC splitter architecture (<code>1e30</code> scale,
-                    <code>SafeERC20</code>, <code>ReentrancyGuard</code>, EIP-712
-                    <code>setSharesMultiMeta</code>, and <code>PAN-M1</code> <code>unallocatedBalance</code> protection)
-                    for Ethereum Mainnet and Base collaborator payouts.
-                  </p>
-                  <ul class="body-text" style="padding-left: 1.2em; margin-top: 0.5em">
-                    <li>Ethereum USDC (<code>1</code>): <code>0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</code></li>
-                    <li>Base USDC (<code>8453</code>): <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></li>
-                  </ul>
+                <h3 class="card-title" style="margin-top: 28px">Service Port Map</h3>
+                <div class="api-table-wrap">
+                  <table class="api-table">
+                    <thead>
+                      <tr>
+                        <th>Service</th>
+                        <th>Default Port</th>
+                        <th>Responsibility</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>channel-graph-api</code></td>
+                        <td><code>:5101</code></td>
+                        <td>Channel timelines, QR device pairing, Cast-to-TV, Continue Watching, Kid Mode PINs, Search, 24/7 FAST EPG</td>
+                      </tr>
+                      <tr>
+                        <td><code>media-indexer</code></td>
+                        <td><code>:5102</code></td>
+                        <td>Ingests uploads, likes, saves, and offline TV interaction queue replays</td>
+                      </tr>
+                      <tr>
+                        <td><code>panorama-edge</code></td>
+                        <td><code>:5103</code></td>
+                        <td>Ad decision waterfall, frequency capping, Ad Pod HUD + QR metadata, HMAC-signed telemetry</td>
+                      </tr>
+                      <tr>
+                        <td><code>payouts</code></td>
+                        <td><code>:5104</code></td>
+                        <td>Creator micro-USDC ledger, fraud-checked settlement batches, Solana &amp; EVM USDC disbursement</td>
+                      </tr>
+                      <tr>
+                        <td><code>trust-api</code></td>
+                        <td><code>:5105</code></td>
+                        <td>Moderation queue, fraud-hold status, and audit logging</td>
+                      </tr>
+                      <tr>
+                        <td><code>ugc-ads-api</code></td>
+                        <td><code>:5106</code></td>
+                        <td>Creator ad submission, moderation review, and publishing into Panorama Edge</td>
+                      </tr>
+                      <tr>
+                        <td><code>telemetry-api</code></td>
+                        <td><code>:5107</code></td>
+                        <td>Pilot SLO metrics ingestion and latency reporting</td>
+                      </tr>
+                      <tr>
+                        <td><code>comments-api</code></td>
+                        <td><code>:5108</code></td>
+                        <td>Comment Protocol thread binding, playback context, and embeddable threads</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
 
-              <div class="code-wrap">
-                <div class="code-header">
-                  <span>bash · query creator split payout status (public read-only)</span>
-                  <button class="copy-btn" type="button" data-copy-target="code-contracts">Copy</button>
+              <!-- TAB 2: REST API Reference -->
+              <div id="panel-api" class="dev-panel" role="tabpanel">
+                <h2 class="section-title" style="font-size: 1.65rem">Core Living-Room, Ad &amp; Payout Endpoints</h2>
+                <p class="section-lead" style="margin-bottom: 20px">
+                  Mutating internal Streamy OS endpoints require either a scoped Bearer JWT
+                  (<code>Authorization: Bearer &lt;token&gt;</code>) or <code>x-streamy-key</code>. Outbound calls to
+                  Panorama Market API (<code>/settlement/intents/*</code>, <code>/ecosystem/link-events</code>,
+                  <code>/v1/splits/*</code>) authenticate with <code>x-panorama-service-token</code>.
+                </p>
+
+                <div class="api-table-wrap">
+                  <table class="api-table">
+                    <thead>
+                      <tr>
+                        <th>Domain</th>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>TV Pairing</td>
+                        <td><span class="method-pill">POST</span></td>
+                        <td><code>/devices/pair/start</code></td>
+                        <td>Issues 6-char activation code + <code>verificationUriComplete</code> for QR display</td>
+                      </tr>
+                      <tr>
+                        <td>TV Pairing</td>
+                        <td><span class="method-pill">POST</span></td>
+                        <td><code>/devices/pair/confirm</code></td>
+                        <td>Confirms code from phone (<code>/activate</code>) and mints scoped 30d <code>tv-device</code> JWT</td>
+                      </tr>
+                      <tr>
+                        <td>TV Pairing</td>
+                        <td><span class="method-pill">GET</span></td>
+                        <td><code>/devices/pair/poll/:deviceCode</code></td>
+                        <td>TV polls until <code>approved</code> (returns <code>userId</code> + <code>deviceToken</code>)</td>
+                      </tr>
+                      <tr>
+                        <td>Cast-to-TV</td>
+                        <td><span class="method-pill">POST</span></td>
+                        <td><code>/devices/:deviceId/cast</code></td>
+                        <td>Queues a video + caption URI + resume timestamp from phone/web to paired TV</td>
+                      </tr>
+                      <tr>
+                        <td>Cast-to-TV</td>
+                        <td><span class="method-pill">GET</span></td>
+                        <td><code>/devices/:deviceId/cast/next</code></td>
+                        <td>TV consumes next FIFO cast command (delivered exactly once)</td>
+                      </tr>
+                      <tr>
+                        <td>Discovery</td>
+                        <td><span class="method-pill">GET</span></td>
+                        <td><code>/catalog/home/:userId</code></td>
+                        <td>Multi-row Tubi/Roku catalog filtered by parental rating (Continue Watching, FAST, Trending, Genres)</td>
+                      </tr>
+                      <tr>
+                        <td>Discovery</td>
+                        <td><span class="method-pill">GET</span></td>
+                        <td><code>/catalog/search?q=&amp;maxRating=</code></td>
+                        <td>Searches titles, creators, genres, and decentralized content hashes / CIDs</td>
+                      </tr>
+                      <tr>
+                        <td>FAST EPG</td>
+                        <td><span class="method-pill">GET</span></td>
+                        <td><code>/fast/epg</code></td>
+                        <td>Deterministic wall-clock 24/7 linear schedule (<code>nowPlaying.offsetSec</code> + <code>upNext</code>)</td>
+                      </tr>
+                      <tr>
+                        <td>Progress</td>
+                        <td><span class="method-pill">PUT</span></td>
+                        <td><code>/channels/:userId/progress/:videoId</code></td>
+                        <td>Saves playback position (auto-completes at &ge;95%) for cross-device Continue Watching</td>
+                      </tr>
+                      <tr>
+                        <td>Parental</td>
+                        <td><span class="method-pill">PUT</span></td>
+                        <td><code>/profiles/:userId/parental</code></td>
+                        <td>Sets <code>maxRating</code> (<code>TV-G</code>..<code>TV-MA</code>), <code>kidMode</code>, and scrypt-hashed PIN</td>
+                      </tr>
+                      <tr>
+                        <td>Panorama Ads</td>
+                        <td><span class="method-pill">POST</span></td>
+                        <td><code>/ads/decision</code></td>
+                        <td>Runs frequency-capped waterfall; returns <code>winner</code>, <code>pod</code>, <code>companionQr</code>, <code>decisionToken</code></td>
+                      </tr>
+                      <tr>
+                        <td>Panorama Ads</td>
+                        <td><span class="method-pill">POST</span></td>
+                        <td><code>/ads/events</code></td>
+                        <td>Accepts signed playback/impression events with replay deduplication</td>
+                      </tr>
+                      <tr>
+                        <td>USDC Payouts</td>
+                        <td><span class="method-pill">PUT</span></td>
+                        <td><code>/channels/:channelId/payout-destination</code></td>
+                        <td>Binds channel to <code>chainFamily: "solana" | "evm"</code> USDC wallet or MultiSplitter</td>
+                      </tr>
+                      <tr>
+                        <td>USDC Payouts</td>
+                        <td><span class="method-pill">GET</span></td>
+                        <td><code>/earnings/:channelId/summary</code></td>
+                        <td>Read-only TV-safe USDC summary (zero keys, zero RPC calls)</td>
+                      </tr>
+                      <tr>
+                        <td>USDC Payouts</td>
+                        <td><span class="method-pill">POST</span></td>
+                        <td><code>/settlements/run</code></td>
+                        <td>Checks <code>trust-api</code> fraud holds, computes integer split, dispatches Solana/EVM USDC</td>
+                      </tr>
+                      <tr>
+                        <td>Panorama Splits</td>
+                        <td><span class="method-pill">POST</span></td>
+                        <td><code>/channels/:channelId/panorama-split-epoch</code></td>
+                        <td>Computes a Panorama <code>streamy_video</code> epoch (Primary + Collaborators + Clippers) via <code>/v1/splits</code></td>
+                      </tr>
+                      <tr>
+                        <td>Panorama Splits</td>
+                        <td><span class="method-pill">GET</span></td>
+                        <td><code>/channels/:channelId/panorama-split-proof/:epochIndex/:wallet</code></td>
+                        <td>Fetches Merkle claim proof for creator, collaborator, or clipper wallets on Panorama Splitter</td>
+                      </tr>
+                      <tr>
+                        <td>Panorama RFV</td>
+                        <td><span class="method-pill">GET/POST</span></td>
+                        <td><code>/v1/rfv/requests</code> &amp; <code>/submissions</code></td>
+                        <td>UGC Request for Video brand brief board and creator video pitch submissions with USDC bounties</td>
+                      </tr>
+                      <tr>
+                        <td>Comments</td>
+                        <td><span class="method-pill">EMBED</span></td>
+                        <td><code>https://www.commentprotocol.com/embed.js</code></td>
+                        <td>Per-video watch-page threads (<code>data-domain=&quot;streamy.rocks&quot;</code>, <code>data-url=&quot;auto&quot;</code>, USDC Tip Jar &amp; Solana Memo anchored)</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
-                <pre id="code-contracts" class="code-block"># Check a channel's configured dual-chain USDC payout destination
+              </div>
+
+              <!-- TAB 3: Dual-Chain USDC Splitters -->
+              <div id="panel-contracts" class="dev-panel" role="tabpanel">
+                <h2 class="section-title" style="font-size: 1.65rem">Dual-Chain MIT USDC Payout Splitters</h2>
+                <p class="section-lead" style="margin-bottom: 24px">
+                  Streamy OS settles strictly in <strong>USDC (6 decimals)</strong> across both
+                  <strong>Solana</strong> (native to Panorama Protocol with zero bridging) and
+                  <strong>Ethereum / Base</strong>. Both implementations are clean-room MIT-licensed
+                  Constant-Time Splitters (<code>O(1)</code> deposits &amp; withdrawals) with remainder-preserving
+                  accounting that eliminates dust-griefing.
+                </p>
+
+                <div class="rails-grid" style="margin-bottom: 20px">
+                  <article class="rail-card rail-card--solana">
+                    <span class="pill pill--emerald" style="margin-bottom: 12px">Solana · sBPF v3</span>
+                    <h3 class="card-title">Panorama Splitter &amp; FTDP SPL USDC</h3>
+                    <p class="card-copy" style="margin-bottom: 12px">
+                      Integrates with Panorama&#39;s audited Solana Mainnet-Beta sBPF v3 programs and open-source
+                      MIT SPL USDC splitter contracts hardened with <code>PAN-M1 / SC-03</code> zero-share
+                      unallocated parking, checked <code>u128</code> math, and Squads multisig admin handoff.
+                    </p>
+                    <ul class="check-list" style="margin-bottom: 0">
+                      <li>Panorama Market (Mainnet): <code>ANaRsxFPsw6CSfsHw9iAb9qa85fCswDwy2gntK5qEpzA</code></li>
+                      <li>Panorama Splitter (Mainnet): <code>BraVN2Vj4poPhZubdhdfdh9WykVZKuwXz4pHFboAjkXZ</code></li>
+                      <li>Devnet Market / Splitter: <code>6NSU4y7nZggS6xSj9k6ChFgyU2DyTBZpVCq74wjg2hKY</code> / <code>E9q52F6RRPGMb4yatWW1AzyNEiMuB9FhMpDcWvwrQuJf</code></li>
+                      <li>Mainnet USDC: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code></li>
+                    </ul>
+                  </article>
+
+                  <article class="rail-card rail-card--evm">
+                    <span class="pill pill--indigo" style="margin-bottom: 12px">Ethereum &amp; Base · Solc 0.8.27</span>
+                    <h3 class="card-title">MIT EVM USDC Splitter</h3>
+                    <p class="card-copy" style="margin-bottom: 12px">
+                      MIT-licensed EVM constant-time USDC splitter architecture (<code>1e30</code> scale,
+                      <code>SafeERC20</code>, <code>ReentrancyGuard</code>, EIP-712
+                      <code>setSharesMultiMeta</code>, and <code>PAN-M1</code> <code>unallocatedBalance</code> protection)
+                      for Ethereum Mainnet and Base collaborator payouts.
+                    </p>
+                    <ul class="check-list" style="margin-bottom: 0">
+                      <li>Ethereum USDC (<code>1</code>): <code>0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</code></li>
+                      <li>Base USDC (<code>8453</code>): <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></li>
+                    </ul>
+                  </article>
+                </div>
+
+                <div class="code-wrap" style="margin-bottom: 0">
+                  <div class="code-header">
+                    <span>bash · query creator split payout status (public read-only)</span>
+                    <button class="copy-btn" type="button" data-copy-target="code-contracts">Copy</button>
+                  </div>
+                  <pre id="code-contracts" class="code-block"># Check a channel's configured dual-chain USDC payout destination
 curl -s "https://streamy.rocks/api/revenue/splitter?channelId=&lt;channelId&gt;"
 
 # Fetch a Panorama split epoch Merkle claim proof for a collaborator wallet
 curl -s "https://streamy.rocks/api/revenue/panorama-splits?poolId=&lt;poolId&gt;&amp;epochIndex=1&amp;wallet=&lt;solanaWallet&gt;"</pre>
-              </div>
-            </div>
-
-            <!-- TAB 4: Android TV & Hardware -->
-            <div id="panel-android" class="dev-panel" role="tabpanel">
-              <h2 class="heading-2">Android TV Shell &amp; Hardware Security Model</h2>
-              <p class="body-text">
-                The Streamy TV native Kotlin Leanback launcher is powered by Media3 ExoPlayer. By design,
-                the streaming stick <strong>never stores wallet private keys, RPC endpoints, or transaction
-                signing code</strong>. Creators manage dual-chain USDC splits and claims on
-                <code>streamy.rocks/dashboard/revenue</code>, while the stick only displays read-only
-                summaries over authenticated device JWTs.
-              </p>
-
-              <div class="code-wrap">
-                <div class="code-header">
-                  <span>bash · QR device pairing flow</span>
-                  <button class="copy-btn" type="button" data-copy-target="code-android">Copy</button>
                 </div>
-                <pre id="code-android" class="code-block"># 1. TV requests a 6-character pairing code + QR URI
+              </div>
+
+              <!-- TAB 4: Android TV & Hardware -->
+              <div id="panel-android" class="dev-panel" role="tabpanel">
+                <h2 class="section-title" style="font-size: 1.65rem">Android TV Shell &amp; Hardware Security Model</h2>
+                <p class="section-lead" style="margin-bottom: 20px">
+                  The Streamy TV native Kotlin Leanback launcher is powered by Media3 ExoPlayer. By design,
+                  the streaming stick <strong>never stores wallet private keys, RPC endpoints, or transaction
+                  signing code</strong>. Creators manage dual-chain USDC splits and claims on
+                  <code>streamy.rocks/dashboard/revenue</code>, while the stick only displays read-only
+                  summaries over authenticated device JWTs.
+                </p>
+
+                <div class="code-wrap" style="margin-bottom: 24px">
+                  <div class="code-header">
+                    <span>bash · QR device pairing flow</span>
+                    <button class="copy-btn" type="button" data-copy-target="code-android">Copy</button>
+                  </div>
+                  <pre id="code-android" class="code-block"># 1. TV requests a 6-character pairing code + QR URI
 curl -s -X POST https://streamy.rocks/api/devices/pair/start
 
 # 2. User scans QR on phone at https://streamy.rocks/activate and confirms pairing
 # 3. TV polls until approved and receives a scoped 30-day tv-device JWT (zero wallet keys)</pre>
-              </div>
-
-              <div class="two-col">
-                <div class="glass-subcard">
-                  <h3 class="heading-4">Shipped TV Modules</h3>
-                  <p class="body-text">
-                    <code>HomeBrowseFragment.kt</code> (multi-row catalog + Cast poller + idle screensaver),
-                    <code>PairingActivity.kt</code> (QR activation), <code>SearchActivity.kt</code>
-                    (Leanback search), <code>PlayerActivity.kt</code> (WebVTT CC toggle, resume &amp; 10s
-                    autosave, Ad Pod HUD, Up Next countdown), and <code>PayoutSummaryClient.kt</code>.
-                  </p>
                 </div>
-                <div class="glass-subcard">
-                  <h3 class="heading-4">Release &amp; FCC Bring-Up Rules</h3>
-                  <p class="body-text">
-                    Release APKs strip master service keys (<code>PANORAMA_EDGE_SERVICE_KEY=""</code>) and
-                    authenticate via per-device JWTs minted during QR pairing. WebVTT Closed Captions
-                    (<code>C.TRACK_TYPE_TEXT</code>) ship enabled by default for FCC CVAA readiness.
-                  </p>
+
+                <div class="grid-2">
+                  <article class="bento-card">
+                    <span class="pill pill--cyan" style="width: fit-content">Kotlin · Leanback</span>
+                    <h3 class="card-title">Shipped TV Modules</h3>
+                    <p class="card-copy">
+                      <code>HomeBrowseFragment.kt</code> (multi-row catalog + Cast poller + idle screensaver),
+                      <code>PairingActivity.kt</code> (QR activation), <code>SearchActivity.kt</code>
+                      (Leanback search), <code>PlayerActivity.kt</code> (WebVTT CC toggle, resume &amp; 10s
+                      autosave, Ad Pod HUD, Up Next countdown), and <code>PayoutSummaryClient.kt</code>.
+                    </p>
+                  </article>
+                  <article class="bento-card">
+                    <span class="pill pill--emerald" style="width: fit-content">FCC CVAA Ready</span>
+                    <h3 class="card-title">Release &amp; Bring-Up Rules</h3>
+                    <p class="card-copy">
+                      Release APKs strip master service keys (<code>PANORAMA_EDGE_SERVICE_KEY=""</code>) and
+                      authenticate via per-device JWTs minted during QR pairing. WebVTT Closed Captions
+                      (<code>C.TRACK_TYPE_TEXT</code>) ship enabled by default for FCC CVAA readiness.
+                    </p>
+                  </article>
                 </div>
               </div>
             </div>
@@ -406,20 +416,19 @@ curl -s -X POST https://streamy.rocks/api/devices/pair/start
     </main>
 
     <footer class="site-footer">
-      <div class="site-footer-inner">
+      <div class="footer-grid">
         <div>
-          <a class="site-brand" href="./index.html" style="margin-bottom: 0.65rem">
+          <a class="site-brand" href="./index.html" style="margin-bottom: 12px">
             <img src="./favicon.svg" alt="" width="28" height="28" />
             <span>Streamy.Rocks</span>
           </a>
-          <p class="body-text" style="font-size: 0.84rem; color: var(--text-muted); max-width: 38ch">
+          <p class="card-copy" style="max-width: 38ch; font-size: 0.88rem; color: var(--text-muted)">
             Decentralized living-room streaming, 24/7 creator FAST channels, Panorama Proof-of-Impression
             ads, and audited MIT dual-chain USDC payout splitters.
           </p>
         </div>
-
         <div>
-          <h3 class="footer-col-title">Platform</h3>
+          <h3 class="footer-heading">Platform</h3>
           <div class="footer-links">
             <a href="./index.html">Home</a>
             <a href="./roadmap.html">Roadmap &amp; Hardware</a>
@@ -427,9 +436,8 @@ curl -s -X POST https://streamy.rocks/api/devices/pair/start
             <a href="./developers.html">Developer Documentation</a>
           </div>
         </div>
-
         <div>
-          <h3 class="footer-col-title">Open Web3 Ecosystem</h3>
+          <h3 class="footer-heading">Open Web3 Ecosystem</h3>
           <div class="footer-links">
             <a href="https://fairtradedata.org" target="_blank" rel="noopener noreferrer">Fair Trade Data Protocol</a>
             <a href="https://www.commentprotocol.com" target="_blank" rel="noopener noreferrer">Comment Protocol</a>
@@ -438,32 +446,10 @@ curl -s -X POST https://streamy.rocks/api/devices/pair/start
           </div>
         </div>
       </div>
-
-      <div class="site-footer-bottom">
+      <div class="footer-bottom">
         <span>&copy; Streamy.Rocks &middot; Open Living-Room Streaming</span>
         <span>MIT Open-Source &middot; Solana SPL &amp; Ethereum/Base USDC</span>
       </div>
     </footer>
-
-    <script>
-      (function () {
-        const tabs = document.querySelectorAll(".dev-tab");
-        const panels = document.querySelectorAll(".dev-panel");
-
-        tabs.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const target = btn.getAttribute("data-tab");
-            tabs.forEach((t) => {
-              const active = t === btn;
-              t.classList.toggle("dev-tab--active", active);
-              t.setAttribute("aria-selected", active ? "true" : "false");
-            });
-            panels.forEach((p) => {
-              p.classList.toggle("dev-panel--active", p.id === "panel-" + target);
-            });
-          });
-        });
-      })();
-    </script>
   </body>
 </html>
