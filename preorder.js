@@ -7,8 +7,7 @@
     solanaUsdcWallet: "",
     solanaUsdcMint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
     evmUsdcWallet: "",
-    baseUsdcContract: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    ethUsdcContract: "0xA0b86991c6218b36c1d19D4f71b54bdA02913",
+    ethUsdcContract: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
     reservationApiUrl: "",
     supportEmail: "orders@streamy.rocks",
   };
@@ -17,7 +16,7 @@
     qty: 1,
     plug: "US (Type A)",
     method: "card", // "card" | "usdc" | "reserve"
-    usdcChain: "solana", // "solana" | "base" | "ethereum"
+    usdcChain: "solana", // "solana" | "ethereum"
     orderRef: "",
   };
 
@@ -176,15 +175,12 @@
     if (usdcAssetEl) {
       if (state.usdcChain === "solana") {
         usdcAssetEl.textContent = "SPL USDC (" + cfg.solanaUsdcMint.slice(0, 6) + "…" + cfg.solanaUsdcMint.slice(-4) + ")";
-      } else if (state.usdcChain === "base") {
-        usdcAssetEl.textContent = "Base USDC (" + cfg.baseUsdcContract.slice(0, 6) + "…" + cfg.baseUsdcContract.slice(-4) + ")";
       } else {
         usdcAssetEl.textContent = "ETH USDC (" + cfg.ethUsdcContract.slice(0, 6) + "…" + cfg.ethUsdcContract.slice(-4) + ")";
       }
     }
     if (usdcFeeEl) {
-      usdcFeeEl.textContent =
-        state.usdcChain === "solana" ? "<$0.001 (~400ms)" : state.usdcChain === "base" ? "<$0.01 (~2s)" : "L1 Gas (~12s)";
+      usdcFeeEl.textContent = state.usdcChain === "solana" ? "<$0.001 (~400ms)" : "ETH L1 Gas (~12s)";
     }
 
     var activeWallet =

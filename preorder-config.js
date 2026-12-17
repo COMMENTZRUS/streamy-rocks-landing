@@ -15,11 +15,10 @@ window.STREAMY_CHECKOUT_CONFIG = {
   stripePaymentLink: "",
 
   // 2. On-Chain USDC Treasury Wallets (canonical 6-decimal USDC only)
-  //    Set to your Squads (Solana) and Safe (Base / Ethereum) multisig addresses when ready.
+  //    Set to your Squads (Solana) and Safe (Ethereum) multisig addresses when ready.
   solanaUsdcWallet: "",
   solanaUsdcMint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
   evmUsdcWallet: "",
-  baseUsdcContract: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   ethUsdcContract: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
 
   // 3. Optional Reservation API Endpoint (accepts JSON POST with reservation details)

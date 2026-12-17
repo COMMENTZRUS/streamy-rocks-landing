@@ -1818,6 +1818,10 @@ pre code {
   gap: 8px;
 }
 
+.variant-row--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .variant-btn {
   padding: 10px 8px;
   border-radius: var(--radius-sm);
