@@ -32,21 +32,39 @@
     updateNav();
   }
 
-  /* 2. Interactive 4-Layer Protocol Console */
-  var stackBtns = document.querySelectorAll("[data-stack-layer]");
+  /* 2. Interactive 4-Layer Protocol Console (Arrow-Key Navigation + Roving Tabindex) */
+  var stackBtns = Array.prototype.slice.call(document.querySelectorAll("[data-stack-layer]"));
   var stackPanels = document.querySelectorAll("[data-stack-panel]");
   if (stackBtns.length && stackPanels.length) {
-    stackBtns.forEach(function (btn) {
+    var activateStackLayer = function (btn, shouldFocus) {
+      var idx = btn.getAttribute("data-stack-layer");
+      stackBtns.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+        b.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      stackPanels.forEach(function (p) {
+        var active = p.getAttribute("data-stack-panel") === idx;
+        p.classList.toggle("is-active", active);
+        p.hidden = !active;
+      });
+      if (shouldFocus) btn.focus();
+    };
+    stackBtns.forEach(function (btn, i) {
       btn.addEventListener("click", function () {
-        var idx = btn.getAttribute("data-stack-layer");
-        stackBtns.forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        stackPanels.forEach(function (p) {
-          p.classList.toggle("is-active", p.getAttribute("data-stack-panel") === idx);
-        });
+        activateStackLayer(btn, false);
+      });
+      btn.addEventListener("keydown", function (evt) {
+        var next = null;
+        if (evt.key === "ArrowDown" || evt.key === "ArrowRight") next = (i + 1) % stackBtns.length;
+        else if (evt.key === "ArrowUp" || evt.key === "ArrowLeft") next = (i - 1 + stackBtns.length) % stackBtns.length;
+        else if (evt.key === "Home") next = 0;
+        else if (evt.key === "End") next = stackBtns.length - 1;
+        if (next !== null) {
+          evt.preventDefault();
+          activateStackLayer(stackBtns[next], true);
+        }
       });
     });
   }
@@ -138,21 +156,39 @@
     });
   }
 
-  /* 5. Developer Docs Tabs */
-  var devTabs = document.querySelectorAll(".dev-tab");
+  /* 5. Developer Docs Tabs (Arrow-Key Navigation + Roving Tabindex) */
+  var devTabs = Array.prototype.slice.call(document.querySelectorAll(".dev-tab"));
   var devPanels = document.querySelectorAll(".dev-panel");
   if (devTabs.length && devPanels.length) {
-    devTabs.forEach(function (btn) {
+    var activateDevTab = function (btn, shouldFocus) {
+      var target = btn.getAttribute("data-tab");
+      devTabs.forEach(function (t) {
+        var active = t === btn;
+        t.classList.toggle("dev-tab--active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+        t.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      devPanels.forEach(function (p) {
+        var active = p.id === "panel-" + target;
+        p.classList.toggle("dev-panel--active", active);
+        p.hidden = !active;
+      });
+      if (shouldFocus) btn.focus();
+    };
+    devTabs.forEach(function (btn, i) {
       btn.addEventListener("click", function () {
-        var target = btn.getAttribute("data-tab");
-        devTabs.forEach(function (t) {
-          var active = t === btn;
-          t.classList.toggle("dev-tab--active", active);
-          t.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        devPanels.forEach(function (p) {
-          p.classList.toggle("dev-panel--active", p.id === "panel-" + target);
-        });
+        activateDevTab(btn, false);
+      });
+      btn.addEventListener("keydown", function (evt) {
+        var next = null;
+        if (evt.key === "ArrowRight" || evt.key === "ArrowDown") next = (i + 1) % devTabs.length;
+        else if (evt.key === "ArrowLeft" || evt.key === "ArrowUp") next = (i - 1 + devTabs.length) % devTabs.length;
+        else if (evt.key === "Home") next = 0;
+        else if (evt.key === "End") next = devTabs.length - 1;
+        if (next !== null) {
+          evt.preventDefault();
+          activateDevTab(devTabs[next], true);
+        }
       });
     });
   }

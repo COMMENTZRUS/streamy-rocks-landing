@@ -8,6 +8,22 @@
       name="description"
       content="Developer documentation for Streamy OS microservices, Living-Room REST APIs, Panorama Edge ads, dual-chain MIT USDC splitters (Solana + Ethereum/Base), and Android TV SDK."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://streamy.rocks/developers.html" />
+    <meta property="og:title" content="Developer Docs — Streamy.Rocks &amp; Streamy OS" />
+    <meta
+      property="og:description"
+      content="Developer documentation for Streamy OS microservices, Living-Room REST APIs, Panorama Edge ads, dual-chain MIT USDC splitters (Solana + Ethereum/Base), and Android TV SDK."
+    />
+    <meta property="og:image" content="https://streamy.rocks/assets/images/og-social.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Developer Docs — Streamy.Rocks &amp; Streamy OS" />
+    <meta
+      name="twitter:description"
+      content="Streamy OS REST APIs, Panorama Edge ads, dual-chain MIT USDC splitters, and Android TV Leanback SDK."
+    />
+    <meta name="twitter:image" content="https://streamy.rocks/assets/images/og-social.jpg" />
+    <link rel="canonical" href="https://streamy.rocks/developers.html" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -79,22 +95,58 @@
 
             <div class="console-body">
               <div class="dev-tabs" role="tablist" aria-label="Documentation sections">
-                <button class="dev-tab dev-tab--active" role="tab" aria-selected="true" data-tab="quickstart">
+                <button
+                  id="tab-quickstart"
+                  type="button"
+                  class="dev-tab dev-tab--active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel-quickstart"
+                  tabindex="0"
+                  data-tab="quickstart"
+                >
                   Architecture &amp; Quickstart
                 </button>
-                <button class="dev-tab" role="tab" aria-selected="false" data-tab="api">
+                <button
+                  id="tab-api"
+                  type="button"
+                  class="dev-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-api"
+                  tabindex="-1"
+                  data-tab="api"
+                >
                   REST API Reference
                 </button>
-                <button class="dev-tab" role="tab" aria-selected="false" data-tab="contracts">
+                <button
+                  id="tab-contracts"
+                  type="button"
+                  class="dev-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-contracts"
+                  tabindex="-1"
+                  data-tab="contracts"
+                >
                   Dual-Chain USDC Splitters
                 </button>
-                <button class="dev-tab" role="tab" aria-selected="false" data-tab="android">
+                <button
+                  id="tab-android"
+                  type="button"
+                  class="dev-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-android"
+                  tabindex="-1"
+                  data-tab="android"
+                >
                   Android TV &amp; Hardware
                 </button>
               </div>
 
               <!-- TAB 1: Architecture & Quickstart -->
-              <div id="panel-quickstart" class="dev-panel dev-panel--active" role="tabpanel">
+              <div id="panel-quickstart" class="dev-panel dev-panel--active" role="tabpanel" aria-labelledby="tab-quickstart">
                 <h2 class="section-title" style="font-size: 1.65rem">Platform Architecture &amp; Public Integration</h2>
                 <p class="section-lead" style="margin-bottom: 20px">
                   Streamy pairs public living-room REST APIs and embeddable Comment Protocol threads with
@@ -109,10 +161,10 @@
                     <button class="copy-btn" type="button" data-copy-target="code-quickstart">Copy</button>
                   </div>
                   <pre id="code-quickstart" class="code-block"># 1. Check live Streamy web health &amp; Panorama Edge integration
-curl -s https://streamy.rocks/api/health
+curl -s https://app.streamy.rocks/api/health
 
 # 2. Fetch public 24/7 FAST schedule or creator earnings summary (read-only)
-curl -s https://streamy.rocks/api/fast/epg
+curl -s https://app.streamy.rocks/api/fast/epg
 
 # 3. Embed per-video Comment Protocol threads on any watch page
 # &lt;script src="https://www.commentprotocol.com/embed.js" data-domain="streamy.rocks" data-url="auto" async&gt;&lt;/script&gt;</pre>
@@ -175,7 +227,7 @@ curl -s https://streamy.rocks/api/fast/epg
               </div>
 
               <!-- TAB 2: REST API Reference -->
-              <div id="panel-api" class="dev-panel" role="tabpanel">
+              <div id="panel-api" class="dev-panel" role="tabpanel" aria-labelledby="tab-api" hidden>
                 <h2 class="section-title" style="font-size: 1.65rem">Core Living-Room, Ad &amp; Payout Endpoints</h2>
                 <p class="section-lead" style="margin-bottom: 20px">
                   Mutating internal Streamy OS endpoints require either a scoped Bearer JWT
@@ -205,7 +257,7 @@ curl -s https://streamy.rocks/api/fast/epg
                         <td>TV Pairing</td>
                         <td><span class="method-pill">POST</span></td>
                         <td><code>/devices/pair/confirm</code></td>
-                        <td>Confirms code from phone (<code>/activate</code>) and mints scoped 30d <code>tv-device</code> JWT</td>
+                        <td>Confirms code from phone (<code>https://app.streamy.rocks/activate</code>) and mints scoped 30d <code>tv-device</code> JWT</td>
                       </tr>
                       <tr>
                         <td>TV Pairing</td>
@@ -315,7 +367,7 @@ curl -s https://streamy.rocks/api/fast/epg
               </div>
 
               <!-- TAB 3: Dual-Chain USDC Splitters -->
-              <div id="panel-contracts" class="dev-panel" role="tabpanel">
+              <div id="panel-contracts" class="dev-panel" role="tabpanel" aria-labelledby="tab-contracts" hidden>
                 <h2 class="section-title" style="font-size: 1.65rem">Dual-Chain MIT USDC Payout Splitters</h2>
                 <p class="section-lead" style="margin-bottom: 24px">
                   Streamy OS settles strictly in <strong>USDC (6 decimals)</strong> across both
@@ -343,11 +395,11 @@ curl -s https://streamy.rocks/api/fast/epg
                   </article>
 
                   <article class="rail-card rail-card--evm">
-                    <span class="pill pill--indigo" style="margin-bottom: 12px">Ethereum &amp; Base · Solc 0.8.27</span>
-                    <h3 class="card-title">MIT EVM USDC Splitter</h3>
+                    <span class="pill pill--indigo" style="margin-bottom: 12px">Ethereum &amp; Base · Solc 0.8.26</span>
+                    <h3 class="card-title">MIT EVM USDC Splitter (<code>@ftdp/eth-splitter</code> v2.0.0)</h3>
                     <p class="card-copy" style="margin-bottom: 12px">
-                      MIT-licensed EVM constant-time USDC splitter architecture (<code>1e30</code> scale,
-                      <code>SafeERC20</code>, <code>ReentrancyGuard</code>, EIP-712
+                      MIT-licensed EVM constant-time USDC splitter architecture (<code>@ftdp/eth-splitter</code> v2.0.0,
+                      Solidity 0.8.26, <code>1e30</code> scale, <code>SafeERC20</code>, <code>ReentrancyGuard</code>, EIP-712
                       <code>setSharesMultiMeta</code>, and <code>PAN-M1</code> <code>unallocatedBalance</code> protection)
                       for Ethereum Mainnet and Base collaborator payouts.
                     </p>
@@ -364,21 +416,21 @@ curl -s https://streamy.rocks/api/fast/epg
                     <button class="copy-btn" type="button" data-copy-target="code-contracts">Copy</button>
                   </div>
                   <pre id="code-contracts" class="code-block"># Check a channel's configured dual-chain USDC payout destination
-curl -s "https://streamy.rocks/api/revenue/splitter?channelId=&lt;channelId&gt;"
+curl -s "https://app.streamy.rocks/api/revenue/splitter?channelId=&lt;channelId&gt;"
 
 # Fetch a Panorama split epoch Merkle claim proof for a collaborator wallet
-curl -s "https://streamy.rocks/api/revenue/panorama-splits?poolId=&lt;poolId&gt;&amp;epochIndex=1&amp;wallet=&lt;solanaWallet&gt;"</pre>
+curl -s "https://app.streamy.rocks/api/revenue/panorama-splits?poolId=&lt;poolId&gt;&amp;epochIndex=1&amp;wallet=&lt;solanaWallet&gt;"</pre>
                 </div>
               </div>
 
               <!-- TAB 4: Android TV & Hardware -->
-              <div id="panel-android" class="dev-panel" role="tabpanel">
+              <div id="panel-android" class="dev-panel" role="tabpanel" aria-labelledby="tab-android" hidden>
                 <h2 class="section-title" style="font-size: 1.65rem">Android TV Shell &amp; Hardware Security Model</h2>
                 <p class="section-lead" style="margin-bottom: 20px">
                   The Streamy TV native Kotlin Leanback launcher is powered by Media3 ExoPlayer. By design,
                   the streaming stick <strong>never stores wallet private keys, RPC endpoints, or transaction
                   signing code</strong>. Creators manage dual-chain USDC splits and claims on
-                  <code>streamy.rocks/dashboard/revenue</code>, while the stick only displays read-only
+                  <code>https://app.streamy.rocks/dashboard/revenue</code>, while the stick only displays read-only
                   summaries over authenticated device JWTs.
                 </p>
 
@@ -388,9 +440,9 @@ curl -s "https://streamy.rocks/api/revenue/panorama-splits?poolId=&lt;poolId&gt;
                     <button class="copy-btn" type="button" data-copy-target="code-android">Copy</button>
                   </div>
                   <pre id="code-android" class="code-block"># 1. TV requests a 6-character pairing code + QR URI
-curl -s -X POST https://streamy.rocks/api/devices/pair/start
+curl -s -X POST https://app.streamy.rocks/api/devices/pair/start
 
-# 2. User scans QR on phone at https://streamy.rocks/activate and confirms pairing
+# 2. User scans QR on phone at https://app.streamy.rocks/activate and confirms pairing
 # 3. TV polls until approved and receives a scoped 30-day tv-device JWT (zero wallet keys)</pre>
                 </div>
 

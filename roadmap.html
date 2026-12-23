@@ -8,6 +8,22 @@
       name="description"
       content="Where Streamy.Rocks stands today: shipped Streamy OS services, Android TV launcher, dual-chain USDC splitters, FCC hardware certification, and upcoming launch phases."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://streamy.rocks/roadmap.html" />
+    <meta property="og:title" content="Roadmap &amp; Current Progress — Streamy.Rocks" />
+    <meta
+      property="og:description"
+      content="Where Streamy.Rocks stands today: shipped Streamy OS services, Android TV launcher, dual-chain USDC splitters, FCC hardware certification, and upcoming launch phases."
+    />
+    <meta property="og:image" content="https://streamy.rocks/assets/images/og-social.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Roadmap &amp; Current Progress — Streamy.Rocks" />
+    <meta
+      name="twitter:description"
+      content="Shipped Streamy OS services, Android TV launcher, dual-chain USDC splitters, FCC hardware certification, and upcoming launch phases."
+    />
+    <meta name="twitter:image" content="https://streamy.rocks/assets/images/og-social.jpg" />
+    <link rel="canonical" href="https://streamy.rocks/roadmap.html" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -76,11 +92,11 @@
             <article class="bento-card bento-card--emerald">
               <div class="bento-head">
                 <span class="pill pill--emerald"><span class="live-dot" aria-hidden="true"></span>Built &amp; Tested</span>
-                <span class="pill pill--muted">68 / 68 Tests</span>
+                <span class="pill pill--muted">90 / 90 Tests</span>
               </div>
               <h3 class="card-title">Streamy OS Backend &amp; Living-Room APIs</h3>
               <p class="card-copy">
-                9 Node.js microservices passing 68/68 automated tests: Channel Graph, Media Indexer,
+                9 Node.js microservices passing 90/90 automated tests: Channel Graph, Media Indexer,
                 Panorama Edge, Proof Worker, Verifier API, Dual-Chain Payouts, Trust &amp; Fraud Holds,
                 UGC Ads, Telemetry, and Comment Protocol bridge. Includes QR device pairing with scoped
                 device JWTs, Cast-from-Phone, Continue Watching, Kid Mode PINs, CID search, and 24/7 FAST
@@ -110,9 +126,9 @@
               <h3 class="card-title">Dual-Chain USDC Payout Splitters</h3>
               <p class="card-copy">
                 Standalone clean-room MIT constant-time splitter packages for both
-                <strong>Solana SPL USDC</strong> (<code>ftdp-sol-splitter</code>, Anchor 0.30.1 + sBPF v3 +
+                <strong>Solana SPL USDC</strong> (<code>ftdp-sol-splitter</code> v2.0.0, Anchor 0.30.1 + sBPF v3 +
                 <code>PAN-M1</code> unallocated protection) and <strong>Ethereum / Base ERC20 USDC</strong>
-                (<code>@ftdp/eth-splitter</code> / <code>ftdp-eth-splitter</code>, Solidity 0.8.26,
+                (<code>@ftdp/eth-splitter</code> v2.0.0, Solidity 0.8.26,
                 <code>1e30</code> precision, EIP-712 meta-txs, Safe &amp; smart-account safe).
               </p>
             </article>
@@ -164,7 +180,7 @@
                   <span class="pill pill--emerald">Completed</span>
                 </div>
                 <p class="card-copy">
-                  Implemented Tubi/Roku living-room features (QR pairing at <code>/activate</code>, Cast-to-TV,
+                  Implemented Tubi/Roku living-room features (QR pairing at <code>app.streamy.rocks/activate</code>, Cast-to-TV,
                   Continue Watching, Up Next autoplay, 24/7 FAST EPG, Parental PINs, WebVTT Closed
                   Captions, ad frequency capping + VAST/house waterfall) alongside MIT Solana &amp;
                   Ethereum/Base USDC splitters.

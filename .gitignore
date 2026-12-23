@@ -2,7 +2,14 @@
 node_modules/
 .DS_Store
 
-.vercel
+# Environment & secret material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*keypair*.json
+id.json
 
 # Scraping scratch (vendor bundles are huge; keep only committed assets/images)
 tmp-page.html

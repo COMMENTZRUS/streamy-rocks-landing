@@ -10,9 +10,8 @@ window.STREAMY_CHECKOUT_CONFIG = {
   batchName: "Founders Batch #1",
   maxQuantity: 5,
 
-  // 1. Stripe Payment Link (e.g. "https://buy.stripe.com/your_live_link_id")
-  //    Create a $169.00 adjustable-quantity Payment Link in Stripe Dashboard -> Payment Links.
-  stripePaymentLink: "",
+  // 1. Live Stripe Payment Link ($169.00 USD, adjustable qty 1-5, public checkout URL)
+  stripePaymentLink: "https://buy.stripe.com/14A6oGgqre8tgy29PI0sU00",
 
   // 2. On-Chain USDC Treasury Wallets (canonical 6-decimal USDC only)
   //    Set to your Squads (Solana) and Safe (Ethereum) multisig addresses when ready.

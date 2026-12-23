@@ -3,20 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pre-Order Streamy HDMI Stick ($169.00) — Streamy.Rocks</title>
+    <title>Pre-Order Streamy 4K HDMI Stick ($169.00) — Streamy.Rocks</title>
     <meta
       name="description"
-      content="Pre-order the Streamy HDMI Streaming Stick (Founders Batch #1) for $169.00 USD or 169.00 USDC on Solana or Ethereum. 4K HDR10+, 24/7 FAST EPG, zero on-device keys, 100% refundable prior to shipment."
+      content="Pre-order the Streamy 4K HDMI Streaming Stick (Founders Batch #1) for $169.00 USD or 169.00 USDC on Solana or Ethereum. Free US shipping and 100% refundable prior to shipment."
     />
     <meta property="og:type" content="product" />
     <meta property="og:url" content="https://streamy.rocks/preorder.html" />
-    <meta property="og:title" content="Pre-Order Streamy HDMI Stick — $169.00 Founders Batch #1" />
+    <meta property="og:title" content="Pre-Order Streamy 4K HDMI Stick — $169.00" />
     <meta
       property="og:description"
-      content="Reserve your anodized blue Streamy HDMI streaming stick for $169.00 (Card, Solana/Ethereum USDC, or $0 launch-price reservation). 100% refundable anytime before shipment."
+      content="Reserve your anodized blue Streamy 4K HDMI Stick for $169.00. Pay by Card, Apple Pay, Solana/Ethereum USDC, or reserve for $0 today."
     />
     <meta property="og:image" content="https://streamy.rocks/assets/images/og-social.jpg" />
+    <meta property="product:price:amount" content="169.00" />
+    <meta property="product:price:currency" content="USD" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pre-Order Streamy 4K HDMI Stick — $169.00" />
+    <meta
+      name="twitter:description"
+      content="Reserve your anodized blue Streamy 4K HDMI Stick for $169.00. Pay by Card, Apple Pay, Solana/Ethereum USDC, or reserve for $0 today."
+    />
+    <meta name="twitter:image" content="https://streamy.rocks/assets/images/og-social.jpg" />
+    <link rel="canonical" href="https://streamy.rocks/preorder.html" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,6 +34,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./preorder.css" />
     <script src="./nav.js" defer></script>
     <script src="./preorder-config.js" defer></script>
     <script src="./preorder.js" defer></script>
@@ -32,7 +42,7 @@
   <body>
     <div class="site-bg" aria-hidden="true"></div>
 
-    <!-- Scroll-Revealed Floating Pill Navbar -->
+    <!-- Scroll-Revealed Floating Glass Pill Navbar (Matches Main Site) -->
     <header class="site-nav">
       <div class="site-nav-inner">
         <a class="site-brand" href="./index.html">
@@ -58,8 +68,8 @@
     </header>
 
     <main class="page">
-      <!-- 1. PRODUCT STOREFRONT & DUAL CHECKOUT ($169.00) -->
-      <section class="store-hero" aria-label="Streamy HDMI Stick Pre-Order Store">
+      <!-- 1. DARK FOREST-STREAM HERO + CRISP WHITE E-COMMERCE CHECKOUT CARD -->
+      <section class="store-hero" aria-label="Streamy 4K HDMI Stick Pre-Order Store">
         <div class="container">
           <div style="position: relative; z-index: 2; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px">
             <a href="./index.html" class="pill pill--muted" style="color: var(--text-primary)">← Back to Streamy.Rocks</a>
@@ -67,54 +77,98 @@
           </div>
 
           <div class="store-grid">
-            <!-- Left: Product Gallery & Hardware Highlights -->
+            <!-- Left: Dark Hardware Showcase Pedestal (Matches Main Site) -->
             <div class="product-stage-card">
               <div class="gallery-viewport">
-                <!-- View 1: Product Photo -->
-                <div class="gallery-panel gallery-panel--photo is-active" data-gallery-panel="hardware">
+                <div
+                  id="stage-panel-product"
+                  class="gallery-panel gallery-panel--photo is-active"
+                  role="tabpanel"
+                  aria-labelledby="stage-tab-product"
+                  data-stage-panel="product"
+                >
                   <img
                     class="gallery-photo"
                     src="./assets/images/streamy-stick.webp"
-                    alt="Streamy anodized blue minimalist 4K HDMI streaming stick"
+                    alt="Streamy anodized blue 4K HDMI streaming stick"
                     width="1024"
                     height="1024"
                   />
                 </div>
 
-                <!-- View 2: In The Box -->
-                <div class="gallery-panel" data-gallery-panel="box">
+                <div
+                  id="stage-panel-box"
+                  class="gallery-panel"
+                  role="tabpanel"
+                  aria-labelledby="stage-tab-box"
+                  data-stage-panel="box"
+                  hidden
+                >
                   <span class="pill pill--cyan" style="margin-bottom: 12px">Included Hardware Kit</span>
                   <h2 class="card-title" style="text-align: center; margin-bottom: 12px">Everything in the Founders Box</h2>
                   <ul class="check-list" style="max-width: 340px; margin: 0">
-                    <li>Anodized Blue Streamy 4K HDR10+ HDMI Stick</li>
-                    <li>Bluetooth Voice + D-Pad Living-Room Remote</li>
-                    <li>Braided USB-C Power Cable + Regional Wall Adapter</li>
-                    <li>10-Foot Quick-Pair QR Card &amp; Founding Creator Pass</li>
+                    <li>Streamy 4K HDR10+ HDMI Stick (Anodized Blue)</li>
+                    <li>Bluetooth Voice &amp; D-Pad Living-Room Remote</li>
+                    <li>Braided USB-C Power Cable &amp; Regional Wall Plug</li>
+                    <li>HDMI Extender &amp; Quick-Start QR Card</li>
                   </ul>
                 </div>
 
-                <!-- View 3: Zero-Key Security -->
-                <div class="gallery-panel" data-gallery-panel="security">
-                  <span class="pill pill--emerald" style="margin-bottom: 12px">Zero-Key Custody Architecture</span>
-                  <h2 class="card-title" style="text-align: center; margin-bottom: 12px">Your Wallet Never Touches the TV</h2>
+                <div
+                  id="stage-panel-safety"
+                  class="gallery-panel"
+                  role="tabpanel"
+                  aria-labelledby="stage-tab-safety"
+                  data-stage-panel="safety"
+                  hidden
+                >
+                  <span class="pill pill--emerald" style="margin-bottom: 12px">Zero-Key Architecture</span>
+                  <h2 class="card-title" style="text-align: center; margin-bottom: 12px">Built for Safe Living Rooms</h2>
                   <ul class="check-list" style="max-width: 350px; margin: 0">
-                    <li>Zero private keys, seed phrases, or signing code on stick</li>
-                    <li>QR activation mints a revocable 30-day scoped TV JWT</li>
-                    <li>Dual-chain USDC claims stay strictly on your web dashboard</li>
-                    <li>Signed A/B OTA firmware updates + FCC CVAA WebVTT captions</li>
+                    <li>No wallet keys or passwords stored on the TV stick</li>
+                    <li>5-second phone QR sign-in (revoke access anytime)</li>
+                    <li>No mandatory monthly subscription fees</li>
+                    <li>Automatic signed software updates + Kid Mode PIN</li>
                   </ul>
                 </div>
               </div>
 
               <div class="gallery-tabs" role="tablist" aria-label="Product views">
-                <button type="button" class="gallery-tab is-active" role="tab" aria-selected="true" data-gallery-tab="hardware">
-                  Hardware
+                <button
+                  id="stage-tab-product"
+                  type="button"
+                  class="gallery-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="stage-panel-product"
+                  tabindex="0"
+                  data-stage-tab="product"
+                >
+                  Product
                 </button>
-                <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="box">
+                <button
+                  id="stage-tab-box"
+                  type="button"
+                  class="gallery-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="stage-panel-box"
+                  tabindex="-1"
+                  data-stage-tab="box"
+                >
                   In the Box
                 </button>
-                <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="security">
-                  Zero-Key Spec
+                <button
+                  id="stage-tab-safety"
+                  type="button"
+                  class="gallery-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="stage-panel-safety"
+                  tabindex="-1"
+                  data-stage-tab="safety"
+                >
+                  Safety
                 </button>
               </div>
 
@@ -126,162 +180,179 @@
               </div>
             </div>
 
-            <!-- Right: Interactive E-Commerce Buy Box ($169.00) -->
-            <div class="buy-box">
-              <div class="bento-head" style="margin-bottom: 10px">
-                <span class="pill pill--emerald"><span class="live-dot" aria-hidden="true"></span>Founders Batch #1</span>
-                <span class="pill pill--muted">Ships Post-FCC Grant</span>
+            <!-- Right: Simple, Pure-White E-Commerce Checkout Card -->
+            <div class="checkout-white-card">
+              <div class="batch-badge">
+                <span class="batch-dot" aria-hidden="true"></span>
+                Founders Batch #1 · Pre-Order Open
               </div>
 
-              <h1 class="section-title" style="font-size: clamp(1.75rem, 2.8vw, 2.3rem); margin-bottom: 10px">
-                Streamy 4K HDMI Stick
-              </h1>
-              <p class="card-copy" style="margin-bottom: 18px">
-                Plug-and-play decentralized home theater running Streamy OS, 24/7 creator FAST channels,
-                Panorama Proof-of-Impression ads, and Founding Creator channel onboarding.
+              <h1 class="product-title">Streamy 4K HDMI Stick</h1>
+
+              <div class="price-block">
+                <span class="price-main">$169.00</span>
+                <span class="price-sub">or 169.00 USDC · Free US shipping</span>
+              </div>
+
+              <p class="product-lead">
+                Plug into any TV HDMI port to stream 4K decentralized video, 24/7 creator channels, and
+                living-room apps — with zero monthly subscription fees.
               </p>
 
-              <div class="price-row">
-                <div>
-                  <span class="price-tag">$169.00</span>
-                  <span class="price-unit">USD / 169.00 USDC</span>
-                </div>
-                <span class="pill pill--cyan">Creator Onboarding Included</span>
-              </div>
-
               <form id="preorder-form" novalidate>
-                <!-- Power Adapter Variant -->
-                <div class="field-group">
-                  <div class="field-label">
-                    <span>Power Adapter Region</span>
-                    <span>Included in Box</span>
-                  </div>
-                  <div class="variant-row" role="group" aria-label="Power adapter region">
-                    <button type="button" class="variant-btn is-active" data-plug="US (Type A)" aria-pressed="true">US · Type A</button>
-                    <button type="button" class="variant-btn" data-plug="EU (Type C)" aria-pressed="false">EU · Type C</button>
-                    <button type="button" class="variant-btn" data-plug="UK (Type G)" aria-pressed="false">UK · Type G</button>
-                  </div>
-                </div>
-
-                <!-- Quantity Stepper -->
-                <div class="field-group">
-                  <div class="field-label">
-                    <span>Quantity</span>
-                    <span>Limit 5 per order</span>
-                  </div>
-                  <div class="qty-row">
-                    <span style="font-size: 0.9rem; color: var(--text-primary); font-weight: 600">
-                      Founders Edition Units
-                    </span>
-                    <div class="qty-stepper">
-                      <button id="qty-minus" type="button" class="qty-btn" aria-label="Decrease quantity">−</button>
-                      <span id="qty-value" class="qty-val" aria-live="polite">1</span>
-                      <button id="qty-plus" type="button" class="qty-btn" aria-label="Increase quantity">+</button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Payment Method Selector -->
-                <div class="field-group">
-                  <div class="field-label">
-                    <span>Checkout Method</span>
-                    <span>Card · USDC · $0 Reserve</span>
-                  </div>
-                  <div class="pay-tabs" role="tablist" aria-label="Checkout payment methods">
-                    <button type="button" class="pay-tab is-active" role="tab" aria-selected="true" data-pay-method="card">
-                      Card / Apple Pay
-                    </button>
-                    <button type="button" class="pay-tab" role="tab" aria-selected="false" data-pay-method="usdc">
-                      USDC (Sol / ETH)
-                    </button>
-                    <button type="button" class="pay-tab" role="tab" aria-selected="false" data-pay-method="reserve">
-                      Reserve ($0 Today)
-                    </button>
+                <!-- STEP 1: OPTIONS -->
+                <div class="step-block step-block--first">
+                  <div class="step-heading">
+                    <span class="step-title"><span class="step-num">1</span> Choose your options</span>
+                    <span class="step-hint">Limit 5 per order</span>
                   </div>
 
-                  <!-- Panel A: Stripe Card Checkout -->
-                  <div class="pay-panel is-active" data-pay-panel="card" role="tabpanel">
-                    <p class="card-copy" style="font-size: 0.84rem; margin-bottom: 10px">
-                      Pay securely via <strong>Stripe Checkout</strong> (Visa, Mastercard, Amex, Apple Pay,
-                      Google Pay). 100% refundable with one email anytime prior to dispatch.
-                    </p>
-                    <div id="stripe-pending-notice" class="notice-box">
-                      <strong>Launch-Price Lock Mode:</strong> Stripe live payment link activation is finalizing alongside FCC grant. Submitting below locks your <strong>$169.00 Founders Batch #1</strong> unit now and sends your direct Stripe checkout link first before public launch.
-                    </div>
-                  </div>
-
-                  <!-- Panel B: On-Chain USDC Checkout -->
-                  <div class="pay-panel" data-pay-panel="usdc" role="tabpanel">
-                    <div class="variant-row variant-row--2" style="margin-bottom: 12px" role="group" aria-label="USDC network">
-                      <button type="button" class="variant-btn is-active" data-usdc-chain="solana" aria-pressed="true">Solana SPL USDC</button>
-                      <button type="button" class="variant-btn" data-usdc-chain="ethereum" aria-pressed="false">Ethereum ERC20 USDC</button>
-                    </div>
-
-                    <div class="spec-row" style="margin-top: 0; margin-bottom: 12px">
-                      <div class="spec-cell">
-                        <span>Exact Total</span>
-                        <strong id="usdc-amount-readout" style="color: var(--emerald-bright)">169.00 USDC</strong>
+                  <div class="config-row">
+                    <div>
+                      <span class="mini-label">Wall Power Adapter (Included)</span>
+                      <div class="seg-plugs" role="group" aria-label="Power adapter region">
+                        <button type="button" class="plug-btn is-active" data-plug="US (Type A)" aria-pressed="true">US</button>
+                        <button type="button" class="plug-btn" data-plug="EU (Type C)" aria-pressed="false">EU</button>
+                        <button type="button" class="plug-btn" data-plug="UK (Type G)" aria-pressed="false">UK</button>
                       </div>
-                      <div class="spec-cell">
-                        <span>Token</span>
-                        <strong id="usdc-asset-readout">SPL USDC</strong>
-                      </div>
-                      <div class="spec-cell">
-                        <span>Est. Network Fee</span>
-                        <strong id="usdc-fee-readout">&lt;$0.001 (~400ms)</strong>
-                      </div>
-                    </div>
-
-                    <!-- Shown automatically once solanaUsdcWallet / evmUsdcWallet is configured in preorder-config.js -->
-                    <div id="usdc-wallet-box" style="display: none; margin-bottom: 12px">
-                      <div class="code-wrap" style="margin: 0 0 10px">
-                        <div class="code-header">
-                          <span>Verified Streamy USDC Treasury</span>
-                          <button type="button" class="copy-btn" data-copy-target="usdc-wallet-address">Copy</button>
-                        </div>
-                        <pre id="usdc-wallet-address" class="code-block" style="padding: 10px 12px; font-size: 0.76rem"></pre>
-                      </div>
-                      <a id="solana-pay-link" class="btn btn--outline" style="width: 100%; padding: 9px 14px; font-size: 0.82rem" href="#">
-                        Open in Solana Wallet (Solana Pay) →
-                      </a>
-                    </div>
-
-                    <div id="usdc-pending-notice" class="notice-box" style="margin-bottom: 10px">
-                      <strong>Multisig Treasury Guard:</strong> Squads / Safe pre-order escrow addresses publish upon FCC shipping window lock. Submit below to lock your <strong>169.00 USDC</strong> Founders Batch #1 allocation and receive your verified on-chain invoice.
-                    </div>
-
-                    <div id="usdc-tx-group" style="display: none; margin-bottom: 10px">
-                      <label class="field-label" for="usdc-tx-hash">Transaction Signature / Hash (after sending)</label>
-                      <input id="usdc-tx-hash" class="w3-input" type="text" placeholder="Paste Solana signature or 0x EVM tx hash" />
                     </div>
 
                     <div>
-                      <label class="field-label" for="buyer-wallet">Your Refund / Creator Wallet (Optional)</label>
-                      <input id="buyer-wallet" class="w3-input" type="text" placeholder="Solana address or 0x... EVM address" />
+                      <span class="mini-label">Quantity</span>
+                      <div class="qty-box">
+                        <button id="qty-minus" type="button" class="qty-btn" aria-label="Decrease quantity">−</button>
+                        <span id="qty-value" class="qty-num" aria-live="polite">1</span>
+                        <button id="qty-plus" type="button" class="qty-btn" aria-label="Increase quantity">+</button>
+                      </div>
                     </div>
-                  </div>
-
-                  <!-- Panel C: $0 Today Refundable Reservation -->
-                  <div class="pay-panel" data-pay-panel="reserve" role="tabpanel">
-                    <p class="card-copy" style="font-size: 0.84rem">
-                      Lock the <strong>$169.00 Founders Batch #1</strong> launch price with <strong>$0 charged today</strong>.
-                      You&#39;ll get priority 48-hour checkout access (Card or USDC) as soon as FCC certification clears and units enter final assembly.
-                    </p>
                   </div>
                 </div>
 
-                <!-- Buyer Details -->
-                <div class="field-group">
-                  <div class="field-label">
-                    <span>Buyer &amp; Shipping Details</span>
-                    <span>Encrypted Receipt</span>
+                <!-- STEP 2: PAYMENT METHOD -->
+                <div class="step-block">
+                  <div class="step-heading">
+                    <span class="step-title"><span class="step-num">2</span> Choose how to pay</span>
                   </div>
-                  <div class="input-grid-2" style="margin-bottom: 10px">
-                    <input id="buyer-name" class="w3-input" type="text" autocomplete="name" placeholder="Full name *" required />
-                    <input id="buyer-email" class="w3-input" type="email" autocomplete="email" placeholder="Email address *" required />
+
+                  <div class="pay-options" role="radiogroup" aria-label="Payment method">
+                    <!-- Option 1: Card / Apple Pay -->
+                    <div class="pay-card is-selected" data-pay-card="card">
+                      <button type="button" class="pay-card-head" data-pay-method="card" role="radio" aria-checked="true" tabindex="0">
+                        <span class="pay-card-left">
+                          <span class="pay-radio" aria-hidden="true"></span>
+                          <span>
+                            <span class="pay-name">Credit Card or Apple Pay</span>
+                            <span class="pay-desc">Visa, Mastercard, Amex, Apple Pay &amp; Google Pay via Stripe</span>
+                          </span>
+                        </span>
+                        <span class="pay-tag">Stripe</span>
+                      </button>
+                      <div class="pay-card-body">
+                        <div id="stripe-live-notice" class="soft-note soft-note--live" style="display: none">
+                          <strong>Instant Stripe Checkout active:</strong> Securely pay with Card, Apple Pay, or Google Pay. Promo codes, shipping address, and your PDF receipt are handled automatically by Stripe.
+                          <div id="stripe-qty-note" class="stripe-qty-note" aria-live="polite"></div>
+                        </div>
+                        <div id="stripe-pending-notice" class="soft-note">
+                          <strong>Launch-price lock:</strong> Stripe checkout opens as FCC certification completes. Submit below to lock your <strong id="stripe-unit-price">$169.00</strong> Batch #1 spot and receive your private payment link first.
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Option 2: USDC -->
+                    <div class="pay-card" data-pay-card="usdc">
+                      <button type="button" class="pay-card-head" data-pay-method="usdc" role="radio" aria-checked="false" tabindex="-1">
+                        <span class="pay-card-left">
+                          <span class="pay-radio" aria-hidden="true"></span>
+                          <span>
+                            <span class="pay-name">USDC (Digital Dollars)</span>
+                            <span class="pay-desc">Exact 1-for-1 dollar price on Solana or Ethereum</span>
+                          </span>
+                        </span>
+                        <span class="pay-tag">Sol / ETH</span>
+                      </button>
+                      <div class="pay-card-body">
+                        <div class="chain-toggle" role="group" aria-label="USDC network">
+                          <button type="button" class="chain-btn is-active" data-usdc-chain="solana" aria-pressed="true">
+                            Solana (Instant · &lt;$0.01)
+                          </button>
+                          <button type="button" class="chain-btn" data-usdc-chain="ethereum" aria-pressed="false">
+                            Ethereum (ERC-20)
+                          </button>
+                        </div>
+
+                        <div class="usdc-meta-line">
+                          <span id="usdc-network-note">Solana USDC · settles in ~1 second</span>
+                          <strong id="usdc-amount-readout">169.00 USDC</strong>
+                        </div>
+
+                        <div id="usdc-contract-info" class="usdc-contract-note">
+                          <strong>Ethereum Mainnet ERC-20 USDC only</strong> — do not send on L2s or other chains. Canonical USDC contract:
+                          <code id="usdc-contract-address">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</code>
+                        </div>
+
+                        <div id="usdc-wallet-box" class="wallet-box" style="display: none">
+                          <div class="wallet-head">
+                            <span>Send exact USDC to this address</span>
+                            <button type="button" class="copy-mini" id="copy-wallet-btn">Copy</button>
+                          </div>
+                          <p id="usdc-wallet-address" class="wallet-addr"></p>
+                          <a id="solana-pay-link" class="cta-btn cta-btn--secondary" style="margin-top: 10px; height: 40px; font-size: 0.84rem" href="#">
+                            Open in Solana Wallet →
+                          </a>
+                        </div>
+
+                        <div id="usdc-tx-group" class="field" style="display: none; margin-bottom: 8px">
+                          <label for="usdc-tx-hash">Transaction ID (after sending)</label>
+                          <input id="usdc-tx-hash" class="input" type="text" maxlength="128" placeholder="Paste your transaction signature or 0x hash" />
+                        </div>
+
+                        <div id="usdc-pending-notice" class="soft-note">
+                          Submit below to lock your <strong id="usdc-pending-amount">169.00 USDC</strong> Batch #1 spot — we&#39;ll email your verified USDC invoice once shipping dates finalize.
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Option 3: Reserve ($0 Today) -->
+                    <div class="pay-card" data-pay-card="reserve">
+                      <button type="button" class="pay-card-head" data-pay-method="reserve" role="radio" aria-checked="false" tabindex="-1">
+                        <span class="pay-card-left">
+                          <span class="pay-radio" aria-hidden="true"></span>
+                          <span>
+                            <span class="pay-name">Reserve Now, Pay Later</span>
+                            <span class="pay-desc">Lock the <span id="reserve-unit-price">$169.00</span> Founders price with $0 charged today</span>
+                          </span>
+                        </span>
+                        <span class="pay-tag pay-tag--green">$0 Today</span>
+                      </button>
+                      <div class="pay-card-body">
+                        <div class="soft-note">
+                          No payment collected today. You&#39;ll get 48-hour priority checkout (Card or USDC) when Batch #1 is ready to ship.
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div class="input-grid-2">
-                    <select id="buyer-country" class="w3-input" aria-label="Shipping country">
+                </div>
+
+                <!-- STEP 3: BUYER DETAILS -->
+                <div class="step-block">
+                  <div class="step-heading">
+                    <span class="step-title"><span class="step-num">3</span> Where should we send your receipt?</span>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="buyer-name">Full name</label>
+                      <input id="buyer-name" class="input" type="text" autocomplete="name" maxlength="120" placeholder="Alex Rivera" required />
+                    </div>
+                    <div class="field">
+                      <label for="buyer-email">Email address</label>
+                      <input id="buyer-email" class="input" type="email" autocomplete="email" maxlength="254" placeholder="alex@example.com" required />
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="buyer-country">Shipping country</label>
+                    <select id="buyer-country" class="input">
                       <option value="United States">United States (Free Shipping)</option>
                       <option value="Canada">Canada</option>
                       <option value="United Kingdom">United Kingdom</option>
@@ -289,58 +360,66 @@
                       <option value="Australia / NZ">Australia / New Zealand</option>
                       <option value="Other International">Other International</option>
                     </select>
-                    <input id="buyer-handle" class="w3-input" type="text" placeholder="Creator channel / brand (optional)" />
+                  </div>
+
+                  <details class="optional-details">
+                    <summary>+ Add optional creator channel or refund wallet</summary>
+                    <div class="optional-body">
+                      <div class="field">
+                        <label for="buyer-handle">Creator channel or brand</label>
+                        <input id="buyer-handle" class="input" type="text" maxlength="100" placeholder="@yourchannel (optional)" />
+                      </div>
+                      <div class="field">
+                        <label for="buyer-wallet">Solana / Ethereum wallet</label>
+                        <input id="buyer-wallet" class="input" type="text" maxlength="128" placeholder="Optional refund / creator address" />
+                      </div>
+                    </div>
+                  </details>
+                </div>
+
+                <!-- CLEAN ORDER SUMMARY -->
+                <div class="summary-box" aria-label="Order summary">
+                  <div class="sum-row">
+                    <span id="summary-line-item">Streamy 4K HDMI Stick (US) × 1</span>
+                    <span id="summary-line-total">$169.00</span>
+                  </div>
+                  <div class="sum-row">
+                    <span>Shipping</span>
+                    <span id="summary-shipping" class="sum-free">Free</span>
+                  </div>
+                  <div class="sum-row sum-total">
+                    <span id="summary-due-label">Total due today</span>
+                    <strong id="summary-total-due">$169.00</strong>
                   </div>
                 </div>
 
-                <!-- Live Order Summary -->
-                <div class="order-summary" aria-label="Order summary">
-                  <div class="summary-row">
-                    <span id="summary-line-item">Streamy HDMI Stick (US · Type A) × 1</span>
-                    <span id="summary-line-total" style="font-family: var(--font-mono)">$169.00</span>
-                  </div>
-                  <div class="summary-row">
-                    <span>Founding Creator Onboarding &amp; Channel Verification</span>
-                    <span style="font-family: var(--font-mono); color: var(--emerald-bright)">Included</span>
-                  </div>
-                  <div class="summary-row">
-                    <span>Shipping (US Tracked)</span>
-                    <span style="font-family: var(--font-mono); color: var(--emerald-bright)">Free</span>
-                  </div>
-                  <div class="summary-row summary-row--total">
-                    <span id="summary-due-label">Total Due Today</span>
-                    <strong id="summary-total-due">$169.00 USD</strong>
-                  </div>
-                </div>
+                <div id="preorder-error" class="error-banner" role="alert"></div>
 
-                <div id="preorder-error" class="error-box" role="alert"></div>
-
-                <button id="checkout-submit-btn" type="submit" class="btn btn--primary" style="width: 100%; padding: 14px 20px; font-size: 0.96rem">
-                  Reserve $169 Batch #1 — $169.00 →
+                <button id="checkout-submit-btn" type="submit" class="cta-btn">
+                  Pay with Stripe — $169.00
                 </button>
 
-                <p class="compliance-note">
-                  <strong>FCC &amp; Refund Disclosure:</strong> The Streamy HDMI Stick is currently completing FCC
-                  authorization prior to commercial delivery. All pre-orders and reservations are <strong>100% refundable
-                  or cancelable at any time prior to shipment</strong> with zero restocking fees.
+                <p class="fine-print">
+                  100% refundable or cancelable anytime before shipment · Ships following final FCC hardware certification.
                 </p>
               </form>
 
               <!-- Instant Confirmation Receipt -->
-              <div id="order-receipt" class="receipt-card" aria-live="polite">
-                <div class="bento-head" style="margin-bottom: 10px">
-                  <span class="pill pill--emerald"><span class="live-dot" aria-hidden="true"></span>Batch #1 Spot Locked</span>
-                  <button id="copy-order-ref" type="button" class="copy-btn">Copy Ref</button>
+              <div id="order-receipt" class="receipt-box" aria-live="polite">
+                <div class="receipt-check" aria-hidden="true">✓</div>
+                <h2 class="receipt-title">Your Founders Batch #1 spot is reserved</h2>
+                <div id="receipt-ref-row" class="receipt-ref-row">
+                  <span style="font-size: 0.78rem; color: #64748b">Order #</span>
+                  <span id="receipt-ref" class="receipt-ref-code">STRM-000000</span>
+                  <button id="copy-order-ref" type="button" class="copy-mini">Copy</button>
                 </div>
-                <div class="dock-label">Order Reference</div>
-                <div id="receipt-ref" class="receipt-ref">STRM-000000</div>
-                <p id="receipt-summary" class="card-copy" style="margin: 12px 0 18px"></p>
-                <div class="hero-actions" style="margin-bottom: 0">
-                  <a id="receipt-mailto" class="btn btn--primary" href="mailto:orders@streamy.rocks">
-                    Email Order Confirmation →
+                <p id="receipt-summary" class="receipt-copy"></p>
+                <div class="receipt-actions">
+                  <a id="receipt-mailto" class="cta-btn" href="mailto:orders@streamy.rocks">
+                    Email Confirmation
                   </a>
-                  <button id="receipt-reset" type="button" class="btn btn--glass">
-                    Modify / New Order
+                  <button id="receipt-reset" type="button" class="cta-btn cta-btn--secondary">
+                    Start Another Order
                   </button>
                 </div>
               </div>
@@ -349,7 +428,7 @@
         </div>
       </section>
 
-      <!-- 2. WHAT'S IN THE BOX -->
+      <!-- 2. WHAT'S IN THE BOX (Dark Theme Matching Site) -->
       <section class="section" aria-labelledby="box-heading">
         <div class="container">
           <div class="section-kicker">Founders Hardware Kit</div>
@@ -357,37 +436,37 @@
           <div class="journey-grid">
             <article class="journey-card">
               <span class="journey-step">01 · HARDWARE</span>
-              <h3 class="card-title">Streamy HDMI Stick</h3>
+              <h3 class="card-title">Streamy 4K HDMI Stick</h3>
               <p class="card-copy" style="font-size: 0.88rem">
-                CNC-style anodized blue aluminum-shell 4K60 HDR10+ stick running Streamy OS (Android TV / AOSP Leanback).
+                Anodized blue 4K60 HDR10+ streaming stick running Streamy OS for your living-room TV.
               </p>
             </article>
             <article class="journey-card">
               <span class="journey-step">02 · CONTROL</span>
-              <h3 class="card-title">Voice &amp; D-Pad Remote</h3>
+              <h3 class="card-title">Bluetooth Voice Remote</h3>
               <p class="card-copy" style="font-size: 0.88rem">
-                Low-latency Bluetooth 5.2 remote with dedicated Voice Search, 24/7 FAST Guide, and Closed Captions toggle.
+                Comfortable living-room remote with voice search, 24/7 channel guide, and captions button.
               </p>
             </article>
             <article class="journey-card">
               <span class="journey-step">03 · POWER</span>
               <h3 class="card-title">USB-C Cable &amp; Adapter</h3>
               <p class="card-copy" style="font-size: 0.88rem">
-                Braided USB-C power cable, regional wall plug (US / EU / UK), and flexible HDMI extender for tight TV ports.
+                Braided USB-C power cable, your selected US/EU/UK wall plug, and a flexible HDMI extender.
               </p>
             </article>
             <article class="journey-card">
               <span class="journey-step">04 · FOUNDER PERK</span>
-              <h3 class="card-title">Priority Creator Pass</h3>
+              <h3 class="card-title">Founding Creator Pass</h3>
               <p class="card-copy" style="font-size: 0.88rem">
-                10-foot QR activation card plus priority onboarding for 24/7 FAST channels and dual-chain USDC payout splitters.
+                Quick-pair QR card plus priority onboarding for creator channels and automatic USDC payouts.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- 3. FULL HARDWARE SPECIFICATIONS -->
+      <!-- 3. FULL HARDWARE SPECIFICATIONS (Dark Theme Matching Site) -->
       <section class="section section--alt" aria-labelledby="specs-heading">
         <div class="container">
           <div class="section-kicker">Technical Specifications</div>
@@ -414,22 +493,14 @@
               <strong>Zero On-Device Private Keys · Scoped 30-Day QR Device JWT · Signed A/B OTA</strong>
             </div>
             <div class="spec-card">
-              <span>Accessibility &amp; Family</span>
-              <strong>WebVTT Closed Captions (FCC CVAA Ready) · Kid Mode PIN Rating Filters</strong>
-            </div>
-            <div class="spec-card">
-              <span>Monetization Stack</span>
-              <strong>Panorama Proof-of-Impression · Frequency-Capped Ad Pods · Second-Screen QR</strong>
-            </div>
-            <div class="spec-card">
               <span>Creator Payout Rails</span>
-              <strong>100% USDC · O(1) MIT MultiSplitters on Solana SPL &amp; Ethereum / Base</strong>
+              <strong>100% USDC · O(1) MIT MultiSplitters on Solana SPL &amp; Ethereum</strong>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 4. PRE-ORDER FAQ -->
+      <!-- 4. PRE-ORDER FAQ (Dark Theme Matching Site) -->
       <section class="section" aria-labelledby="store-faq-heading">
         <div class="container" style="max-width: 880px">
           <div class="section-kicker">Pre-Order FAQ</div>
@@ -444,7 +515,7 @@
               <div class="faq-a">
                 Yes. Every pre-order or launch-price reservation is 100% refundable or cancelable at any time
                 before your unit ships—whether paid via Stripe card (refunded to original card) or USDC
-                (refunded directly to your designated Solana or EVM wallet).
+                (refunded directly to your designated Solana or Ethereum wallet).
               </div>
             </div>
 
@@ -455,7 +526,7 @@
               </button>
               <div class="faq-a">
                 Founders Batch #1 ships immediately following final FCC hardware authorization and signed A/B
-                OTA firmware QA. All Batch #1 buyers receive direct milestone updates and address-confirmation
+                OTA firmware QA. All Batch #1 buyers receive milestone updates and address-confirmation
                 emails before dispatch.
               </div>
             </div>
@@ -466,9 +537,9 @@
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-a">
-                Yes — select the <strong>USDC (Sol / ETH)</strong> tab in the buy box above to check out at
-                the exact <strong>169.00 USDC</strong> parity price on Solana SPL or Ethereum Mainnet ERC20. No
-                volatile tokens or exchange markups.
+                Yes — select <strong>USDC (Digital Dollars)</strong> in Step 2 above to check out at
+                the exact <strong>169.00 USDC</strong> parity price on Solana or Ethereum, with zero exchange markups.
+                You can also read the <a href="./assets/docs/Streamy-Stablecoin-Flow-Guide.pdf" target="_blank" rel="noopener noreferrer">Streamy Stablecoin Flow Guide (PDF)</a>.
               </div>
             </div>
 
@@ -478,7 +549,7 @@
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-a">
-                No mandatory subscription fees. Streamy OS, 24/7 creator FAST channels, Cast-from-Phone,
+                No mandatory subscription fees. Streamy OS, 24/7 creator channels, Cast-from-Phone,
                 decentralized VOD playback, and Comment Protocol discussions work out of the box.
               </div>
             </div>

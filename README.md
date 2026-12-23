@@ -2,12 +2,17 @@
 
 Self-hosted multi-page static build of **Streamy.Rocks**, deployed directly on **GitHub Pages** with zero third-party site builder dependencies.
 
-## Pages
+## Pages & Key Files
 
-- `index.html` — Main landing page, current Streamy OS status, and HDMI stick FCC progress
+- `index.html` — Main landing page, Streamy OS protocol overview, dual-chain USDC split simulator, and HDMI stick FCC progress
+- `preorder.html` — Founders Batch #1 ($169.00 USD / 169.00 USDC) hardware pre-order storefront with Stripe Card / Apple Pay, Solana/Ethereum USDC, and $0 reservation checkout (configured via `preorder-config.js`, `preorder.js`, and scoped `preorder.css`)
 - `roadmap.html` — Current engineering status, 4-phase roadmap, and hardware launch readiness
 - `panorama.html` — Panorama Protocol integration for democratized video ads across Streamy
 - `developers.html` — Interactive Developer Hub (Architecture & Quickstart, REST API Reference, Dual-Chain USDC Splitters, Android TV & Hardware)
+- `404.html`, `robots.txt`, `sitemap.xml` — Static error page and search engine discovery metadata
+- `assets/docs/Streamy-Stablecoin-Flow-Guide.pdf` — Streamy Stablecoin Flow Guide (USDC settlement architecture)
+
+> **Dynamic App & API Routes:** Interactive web app routes (`/activate`, `/dashboard/revenue`, `/watch/*`) and REST endpoints (`/api/*`) are hosted separately at **`https://app.streamy.rocks`**, while static marketing and docs live on **`https://streamy.rocks`**.
 
 ## Hosting & Custom Domain (GitHub Pages)
 
