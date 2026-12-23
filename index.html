@@ -397,8 +397,8 @@
                   <span class="pill pill--cyan" style="margin-bottom: 12px">Layer 03 · Dual-Chain USDC</span>
                   <h3 class="card-title" style="font-size: 1.38rem">Audited O(1) Dual-Chain USDC Splitters</h3>
                   <ul class="check-list">
-                    <li>Solana SPL USDC (<code>streamy-sol-splitter</code>): Anchor 0.30.1, SIMD-0500 sBPF v3 ELF, <code>PAN-M1</code> guard</li>
-                    <li>Ethereum / Base ERC20 USDC (<code>@streamy/eth-splitter</code>): Solidity 0.8.27, 7/7 audit tests, EIP-712 meta-txs</li>
+                    <li>Solana SPL USDC (<code>ftdp-sol-splitter</code>): Anchor 0.30.1, SIMD-0500 sBPF v3 ELF, <code>PAN-M1</code> guard</li>
+                    <li>Ethereum / Base ERC20 USDC (<code>@ftdp/eth-splitter</code>): Solidity 0.8.26, audited O(1) RPS, EIP-712 meta-txs</li>
                     <li>Checked <code>u128</code> / <code>1e30</code> remainder-preserving math — zero rounding drift at scale</li>
                     <li>Executable Solana program-ID rejection &amp; Trust fraud-hold checks before batch settlement</li>
                   </ul>
@@ -409,8 +409,8 @@
                     </div>
                     <pre id="code-layer-2" class="code-block">{
   "currency": "USDC (6 decimals · zero volatile tokens)",
-  "solanaRail": "streamy_usdc_splitter (Anchor 0.30.1 · sBPF v3)",
-  "evmRail": "@streamy/eth-splitter (Solidity 0.8.27 · EIP-712)",
+  "solanaRail": "ftdp-sol-splitter v2.0.0 (Anchor 0.30.1 · sBPF v3)",
+  "evmRail": "@ftdp/eth-splitter v2.0.0 (Solidity 0.8.26 · EIP-712)",
   "claimComplexity": "O(1) constant gas",
   "safety": ["PAN-M1 unallocated park", "executable program-ID guard"]
 }</pre>
