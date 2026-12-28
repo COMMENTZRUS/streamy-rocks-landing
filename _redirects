@@ -1,0 +1,21 @@
+# Cloudflare Pages Redirect Rules for streamy.rocks
+# Docs: https://developers.cloudflare.com/pages/configuration/redirects/
+# Note: Cloudflare Pages automatically serves .html files cleanly without
+# breaking explicit /preorder.html, /roadmap.html, /panorama.html, or /developers.html URLs.
+
+# Canonical apex domain (www -> apex)
+https://www.streamy.rocks/* https://streamy.rocks/:splat 301
+
+# Clean marketing & documentation aliases
+/docs /developers.html 301
+/docs/* /developers.html 301
+/buy /preorder.html 301
+/order /preorder.html 301
+/shop /preorder.html 301
+/whitepaper /assets/docs/Streamy-Stablecoin-Flow-Guide.pdf 302
+/guide /assets/docs/Streamy-Stablecoin-Flow-Guide.pdf 302
+
+# Forward dynamic web app routes to app.streamy.rocks
+/activate https://app.streamy.rocks/activate 302
+/dashboard/* https://app.streamy.rocks/dashboard/:splat 302
+/watch/* https://app.streamy.rocks/watch/:splat 302

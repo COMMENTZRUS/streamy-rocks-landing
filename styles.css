@@ -2,7 +2,7 @@
    Streamy.Rocks — Next-Gen Web3 Hardware & Protocol Design System (v3)
    Typography: Space Grotesk (Display) + Plus Jakarta Sans (Body) + IBM Plex Mono
    Palette: Deep Carbon (#04070c) + Electric Stick Cyan (#38bdf8) + Emerald Flow (#10b981)
-   Preserves exact hero photography: forest-stream.jpg + streamy-stick.webp
+   Preserves exact hero photography: forest-stream.webp + streamy-stick.webp
    ========================================================================== */
 
 :root {
@@ -278,7 +278,7 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   BRAND-NEW CINEMATIC HERO OVER EXACT forest-stream.jpg + streamy-stick.webp
+   BRAND-NEW CINEMATIC HERO OVER EXACT forest-stream.webp + streamy-stick.webp
    ========================================================================== */
 .hero-stage {
   position: relative;
@@ -288,7 +288,7 @@ select:focus-visible {
   flex-direction: column;
   justify-content: center;
   padding: 64px 0 64px;
-  background-image: url("./assets/images/forest-stream.jpg");
+  background-image: url("./assets/images/forest-stream.webp");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -1238,12 +1238,12 @@ pre code {
 }
 
 /* ==========================================================================
-   CINEMATIC MANIFESTO BANNER (Preserves forest-stream.jpg)
+   CINEMATIC MANIFESTO BANNER (Preserves forest-stream.webp)
    ========================================================================== */
 .manifesto-banner {
   position: relative;
   padding: 96px 0;
-  background-image: url("./assets/images/forest-stream.jpg");
+  background-image: url("./assets/images/forest-stream.webp");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -1639,7 +1639,7 @@ pre code {
 .store-hero {
   position: relative;
   padding: 64px 0 72px;
-  background-image: url("./assets/images/forest-stream.jpg");
+  background-image: url("./assets/images/forest-stream.webp");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;

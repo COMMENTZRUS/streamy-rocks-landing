@@ -1,6 +1,6 @@
 # streamy.rocks
 
-Self-hosted multi-page static build of **Streamy.Rocks**, deployed directly on **GitHub Pages** with zero third-party site builder dependencies.
+Self-hosted multi-page static build of **Streamy.Rocks**, ready for **Cloudflare Pages** (unlimited static bandwidth, zero 100 GB/mo GitHub Pages soft cap) with zero third-party site builder dependencies.
 
 ## Pages & Key Files
 
@@ -14,7 +14,19 @@ Self-hosted multi-page static build of **Streamy.Rocks**, deployed directly on *
 
 > **Dynamic App & API Routes:** Interactive web app routes (`/activate`, `/dashboard/revenue`, `/watch/*`) and REST endpoints (`/api/*`) are hosted separately at **`https://app.streamy.rocks`**, while static marketing and docs live on **`https://streamy.rocks`**.
 
-## Hosting & Custom Domain (GitHub Pages)
+## Hosting & Custom Domain (Cloudflare Pages — Recommended)
+
+Production deployment uses **Cloudflare Pages** (`wrangler.toml`, `_headers`, `_redirects`) for unlimited global edge bandwidth, strict security headers, and 1-year immutable asset caching on `/assets/*`.
+
+Quick deploy via Wrangler:
+
+```bash
+npx wrangler pages deploy . --project-name=streamy-rocks-landing --branch=master
+```
+
+See [`CLOUDFLARE_PAGES.md`](./CLOUDFLARE_PAGES.md) for full Wrangler deploy, Git integration, and `streamy.rocks` DNS cutover instructions.
+
+### Legacy Fallback: GitHub Pages
 
 - **Branch / Folder:** `master` / `/` (root)
 - **Custom Domain (`CNAME`):** `streamy.rocks`

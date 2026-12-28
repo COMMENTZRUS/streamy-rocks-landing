@@ -1,0 +1,49 @@
+# Cloudflare Pages HTTP Response Headers for streamy.rocks
+# Docs: https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+# Immutable 1-year edge + browser caching for static media & PDF assets
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Short revalidating cache for HTML pages so deploys go live immediately
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/preorder
+  Cache-Control: public, max-age=0, must-revalidate
+
+/roadmap
+  Cache-Control: public, max-age=0, must-revalidate
+
+/panorama
+  Cache-Control: public, max-age=0, must-revalidate
+
+/developers
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Moderate SWR caching for unhashed root stylesheets, scripts, and metadata
+/*.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/*.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/favicon.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
