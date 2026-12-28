@@ -33,6 +33,25 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <script src="./nav.js" defer></script>
+    <!-- Fair Trade Data Protocol v1.7.0 — Streamy Rocks (Free Compliance Suite + 100% USDC, Zero PII) -->
+    <script src="https://fairtradedata.org/sdk/ftdp-snippet.js"></script>
+    <script>
+      FTDP.init({
+        endpoint: "https://ftdp-node-production.up.railway.app",
+        deploymentId: "0x1048cdc3d2e245ecd70cb4319c08ef5328ba38802b2af2c5414f47414c1d1671",
+        namespace: "streamy.rocks",
+        consentFlags: "11",
+        payoutRail: "solana-usdc",
+        contributorSolanaWallet: "dga7yi2pqYoMghGa21GrikdGiHNXZirx9gKSHfGRFmr",
+        autoCapture: { pageViews: true, clicks: true, scrollDepth: true, forms: true, cookies: true },
+        compliance: {
+          plan: "free-community",
+          policyVersion: "2026-04",
+          jurisdiction: "AUTO",
+          defaultListSlug: "default-contacts"
+        }
+      });
+    </script>
   </head>
   <body>
     <div class="site-bg" aria-hidden="true"></div>
