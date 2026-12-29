@@ -44,6 +44,42 @@
 
   state.orderRef = genOrderRef();
 
+  function trackStreamyCommerce(eventName, extra) {
+    try {
+      if (!window.FTDP) return;
+      var unit = Number(cfg.unitPriceUsd) || 169;
+      var qty = Number(state.qty) || 1;
+      var payload = Object.assign(
+        {
+          currency: "USD",
+          value: unit * qty,
+          items: [
+            {
+              item_id: "streamy-4k-hdmi-stick",
+              item_name: "Streamy 4K HDMI Streaming Stick",
+              item_brand: "Streamy.Rocks",
+              item_category: "hardware",
+              item_variant: shortPlug(state.plug),
+              price: unit,
+              quantity: qty,
+            },
+          ],
+        },
+        extra || {}
+      );
+      var fn =
+        typeof window.FTDP.trackEcommerce === "function"
+          ? window.FTDP.trackEcommerce
+          : typeof window.FTDP.track === "function"
+          ? window.FTDP.track
+          : null;
+      if (fn) {
+        var res = fn(eventName, payload);
+        if (res && typeof res.catch === "function") res.catch(function () {});
+      }
+    } catch (_e) {}
+  }
+
   function formatUsd(amount) {
     return "$" + Number(amount).toFixed(2);
   }
@@ -558,6 +594,7 @@
       if (state.method === "card" && isValidStripeUrl(stripeUrl)) {
         var stripeClientRef = state.orderRef + "-" + shortPlug(state.plug) + "-Q" + state.qty;
         payload.stripeClientRef = stripeClientRef;
+        trackStreamyCommerce("begin_checkout", { payment_type: "card_stripe" });
 
         if (apiUrl) {
           if (submitBtn) {
@@ -627,6 +664,11 @@
       try {
         localStorage.setItem("streamy_last_preorder", JSON.stringify(payload));
       } catch (_e) {}
+
+      trackStreamyCommerce(state.method === "reserve" ? "begin_checkout" : "purchase", {
+        payment_type: state.method === "usdc" ? state.usdcChain + "_usdc" : state.method,
+        transaction_id: state.orderRef,
+      });
 
       var titleEl = receiptEl ? receiptEl.querySelector(".receipt-title") : null;
       if (titleEl) {
@@ -762,6 +804,12 @@
         localStorage.removeItem("streamy_last_preorder");
       } catch (_e) {}
 
+      trackStreamyCommerce("purchase", {
+        payment_type: "card_stripe",
+        transaction_id: isSavedCard ? state.orderRef : undefined,
+        item_count: isSavedCard ? Number(saved.quantity) || 1 : 1,
+      });
+
       try {
         if (window.history && typeof window.history.replaceState === "function") {
           window.history.replaceState(null, "", window.location.pathname);
@@ -774,4 +822,5 @@
   } catch (_e) {}
 
   renderTotals();
+  trackStreamyCommerce("view_item");
 })();
